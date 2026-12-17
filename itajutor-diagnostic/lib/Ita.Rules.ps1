@@ -90,7 +90,7 @@ function Get-ItaMaxInFereastra {
     [CmdletBinding()]
     [OutputType([int])]
     param([AllowEmptyCollection()][object[]]$Evenimente = @(), [double]$Minute = 0)
-    $ev = @($Evenimente | Sort-Object Time)
+    $ev = @($Evenimente | Sort-Object Time, Provider, Id, Summary)
     if ($Minute -le 0) { return $ev.Count }
     $max = 0
     $j = 0
@@ -162,7 +162,7 @@ function Test-ItaClauza {
     $grup = ''
     if ($Clauza.GrupPe) {
         $camp = [string]$Clauza.GrupPe
-        $grupe = @($a | Group-Object { [string]$_.Campuri[$camp] } | Where-Object { $_.Name -and (Get-ItaMaxInFereastra -Evenimente $_.Group -Minute $fereastra) -ge $minim } | Sort-Object Count -Descending)
+        $grupe = @($a | Group-Object { [string]$_.Campuri[$camp] } | Where-Object { $_.Name -and (Get-ItaMaxInFereastra -Evenimente $_.Group -Minute $fereastra) -ge $minim } | Sort-Object -Property @{ Expression = 'Count'; Descending = $true }, @{ Expression = 'Name'; Descending = $false })
         if ($grupe.Count -eq 0) { return $nu }
         $sel = @($grupe[0].Group)
         $grup = $grupe[0].Name
@@ -205,7 +205,7 @@ function Format-ItaDovada {
     # Evenimente de dovada -> linii scurte "09:12 Kernel-Power 41: ..." (repetitiile comasate "x40"), cronologic.
     [CmdletBinding()]
     param([AllowEmptyCollection()][object[]]$Evenimente = @(), [datetime]$Referinta = (Get-Date))
-    foreach ($e in @(Merge-ItaEveniment -Evenimente $Evenimente | Sort-Object First)) {
+    foreach ($e in @(Merge-ItaEveniment -Evenimente $Evenimente | Sort-Object First, Provider, Id, Summary)) {
         $ora = Format-ItaOra $e.First $Referinta
         if ($e.Count -gt 1) { $u = Format-ItaOra $e.Last $Referinta; if ($u -ne $ora) { $ora = '{0}-{1}' -f $ora, $u } }
         $x = ''
@@ -224,7 +224,7 @@ function Invoke-ItaReguli {
         [Parameter(Mandatory)][datetime]$De,
         [Parameter(Mandatory)][datetime]$Pana
     )
-    $ev = @($Evenimente | Where-Object { $_.Time -ge $De -and $_.Time -le $Pana } | Sort-Object Time)
+    $ev = @($Evenimente | Where-Object { $_.Time -ge $De -and $_.Time -le $Pana } | Sort-Object Time, Provider, Id, Summary)
     $cauze = foreach ($r in @($Reguli.Reguli)) {
         $dovezi = New-Object System.Collections.Generic.List[object]
         $text = @()
@@ -240,7 +240,7 @@ function Invoke-ItaReguli {
             if (-not $numar) { $numar = $rez.Numar }
         }
         if (-not $ok) { continue }
-        $sortate = @($dovezi | Sort-Object Time)
+        $sortate = @($dovezi | Sort-Object Time, Provider, Id, Summary)
         # Valori pentru sabloane: intai campurile dovezilor (in ordinea clauzelor), apoi faptele ACUM.
         $valori = @{}
         foreach ($d in $dovezi) {
@@ -265,7 +265,7 @@ function Invoke-ItaReguli {
             Dovezi  = @(@(Format-ItaDovada -Evenimente $sortate -Referinta $Pana) + $text)
         }
     }
-    $cauze = @($cauze | Sort-Object -Property @{ Expression = 'Scor'; Descending = $true }, @{ Expression = { if ($_.Ora) { $_.Ora } else { [datetime]::MinValue } }; Descending = $true })
+    $cauze = @($cauze | Sort-Object -Property @{ Expression = 'Scor'; Descending = $true }, @{ Expression = { if ($_.Ora) { $_.Ora } else { [datetime]::MinValue } }; Descending = $true }, @{ Expression = 'Regula'; Descending = $false })
     if ($cauze.Count -gt 0) { return $cauze }
     # Nicio regula: fie chiar nimic anormal, fie erori fara tipar cunoscut (le aratam, nu ascundem).
     $erori = @($ev | Where-Object { $_.Severity -in 'Error', 'Critical' })

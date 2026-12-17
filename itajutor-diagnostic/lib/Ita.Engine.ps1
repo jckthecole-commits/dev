@@ -116,7 +116,7 @@ function Invoke-ItaColector {
     foreach ($n in $ordine) { $rezultate[$n] }
 }
 
-function Build-ItaRaport {
+function ConvertTo-ItaRaport {
     # Din evenimente (model comun) + fapte ACUM + reguli => raportul complet (folosit de toate rendererele).
     [CmdletBinding()]
     param(
@@ -162,7 +162,7 @@ function Build-ItaRaport {
         Actiune    = $prima.Actiune
         Cauze      = $cauze
         Acum       = $Acum
-        Evenimente = @(Merge-ItaEveniment -Evenimente $inFereastra | Sort-Object First)
+        Evenimente = @(Merge-ItaEveniment -Evenimente $inFereastra | Sort-Object First, Provider, Id, Summary)
         Colectori  = @($Colectori | Select-Object Nume, Stare, Ms, Numar, Eroare, Avertismente)
         DurataMs   = $DurataMs
     }
@@ -193,7 +193,7 @@ function Get-ItaRaport {
         foreach ($k in $r.Acum.Keys) { $fapte[$k] = $r.Acum[$k] }
     }
     $sw.Stop()
-    Build-ItaRaport -Evenimente $ev -Acum $fapte -Reguli $Reguli -De $de -Pana $pana -Colectori $rez -DurataMs $sw.ElapsedMilliseconds
+    ConvertTo-ItaRaport -Evenimente $ev -Acum $fapte -Reguli $Reguli -De $de -Pana $pana -Colectori $rez -DurataMs $sw.ElapsedMilliseconds
 }
 
 function Save-ItaRaport {

@@ -105,7 +105,7 @@ function Get-ItaFlotaTipar {
     foreach ($p in $Pc) { $s = Get-ItaSectie -Pc $p.Pc -Regex $SectieRegex; $totalSectie[$s] = 1 + [int]$totalSectie[$s] }
     $sectiiText = {
         param($Grup)
-        $t = @($Grup | Group-Object Sectie | Sort-Object Count -Descending | ForEach-Object { '{0} {1}/{2}' -f $_.Name, @($_.Group | Select-Object -ExpandProperty Pc -Unique).Count, $totalSectie[$_.Name] })
+        $t = @($Grup | Group-Object Sectie | Sort-Object -Property @{ Expression = 'Count'; Descending = $true }, @{ Expression = 'Name'; Descending = $false } | ForEach-Object { '{0} {1}/{2}' -f $_.Name, @($_.Group | Select-Object -ExpandProperty Pc -Unique).Count, $totalSectie[$_.Name] })
         'sectii: ' + ($t -join ', ')
     }
     $tipare = New-Object System.Collections.Generic.List[object]
@@ -144,15 +144,15 @@ function Get-ItaFlotaTipar {
     # 4. Val de probleme DIFERITE in acelasi interval (curent, retea, server comun?).
     $t = Get-ItaGrupareTimp -Cazuri $cazuri -Minute $FereastraMinute
     if ($t -and $t.Numar -ge [Math]::Max(3, $MinimPc) -and @($t.Cazuri | Select-Object -ExpandProperty Regula -Unique).Count -ge 2) {
-        $reg = @($t.Cazuri | Group-Object Regula | Sort-Object Count -Descending | ForEach-Object { '{0} x{1}' -f $_.Name, $_.Count }) -join ', '
+        $reg = @($t.Cazuri | Group-Object Regula | Sort-Object -Property @{ Expression = 'Count'; Descending = $true }, @{ Expression = 'Name'; Descending = $false } | ForEach-Object { '{0} x{1}' -f $_.Name, $_.Count }) -join ', '
         & $adauga 'Timp' "Val de probleme in $(Format-ItaInterval $t.De $t.Pana)" $t.Cazuri @($reg, (& $sectiiText $t.Cazuri)) 'probleme diferite pe mai multe PC-uri in acelasi interval: cauta un eveniment comun (curent, retea, server, actualizare)' ''
     }
 
-    $izolate = @($cazuri | Where-Object { -not $acoperite.ContainsKey("$($_.Pc)|$($_.Regula)") } | Sort-Object Scor -Descending)
+    $izolate = @($cazuri | Where-Object { -not $acoperite.ContainsKey("$($_.Pc)|$($_.Regula)") } | Sort-Object -Property @{ Expression = 'Scor'; Descending = $true }, Pc, Regula)
     $sectii = @($Pc | Group-Object { Get-ItaSectie -Pc $_.Pc -Regex $SectieRegex } | Sort-Object Name | ForEach-Object {
             $nume = $_.Name
             $ale = @($cazuri | Where-Object { $_.Sectie -eq $nume })
-            $top = @($ale | Group-Object Regula | Sort-Object Count -Descending | Select-Object -First 3 | ForEach-Object { '{0} x{1}' -f $_.Name, $_.Count }) -join ', '
+            $top = @($ale | Group-Object Regula | Sort-Object -Property @{ Expression = 'Count'; Descending = $true }, @{ Expression = 'Name'; Descending = $false } | Select-Object -First 3 | ForEach-Object { '{0} x{1}' -f $_.Name, $_.Count }) -join ', '
             [pscustomobject]@{ Sectie = $nume; Total = $_.Count; CuCauza = @($ale | Select-Object -ExpandProperty Pc -Unique).Count; Top = $top }
         })
     [pscustomobject]@{

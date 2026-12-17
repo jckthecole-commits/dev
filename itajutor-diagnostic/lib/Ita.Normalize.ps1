@@ -138,6 +138,9 @@ function ConvertFrom-ItaRecord {
             if ($Context.ServiceMap -and $Context.ServiceMap.ContainsKey($afisat)) { $nume = [string]$Context.ServiceMap[$afisat] }
             $f.Serviciu = $nume; $f.ServiciuAfisat = $afisat
             $cat = 'Servicii'; $sev = 'Error'
+            # Servicii din ServiciiIgnorate (updatere, pornire la cerere): erorile lor sunt zgomot cunoscut -> Warn,
+            # ca sa nu para "erori noi" dupa o instalare (REGRESIE-UPDATE) si nici erori fara tipar.
+            if (@($Context.ServiciiIgnorate | Where-Object { $_ -and $nume -like $_ }).Count) { $sev = 'Warn' }
             switch ($id) {
                 7031 { $sum = "Serviciul $afisat s-a oprit neasteptat (de $($p[1]) ori); Windows il reporneste" }
                 7034 { $sum = "Serviciul $afisat s-a oprit neasteptat (de $($p[1]) ori)" }
@@ -259,7 +262,9 @@ function ConvertFrom-ItaRecord {
         elseif ($prov -eq 'Microsoft-Windows-Security-Auditing') {
             $cat = 'Cont'
             if ($id -eq 4624) {
-                # 5 TargetUserName, 6 TargetDomainName, 8 LogonType, 18 IpAddress
+                # Conturile virtuale DWM-n (S-1-5-90-...) si UMFD-n (S-1-5-96-...) apar la fiecare pornire: nu sunt oameni.
+                if ([string]$p[4] -match '^S-1-5-(90|96)-') { return }
+                # 4 TargetUserSid, 5 TargetUserName, 6 TargetDomainName, 8 LogonType, 18 IpAddress
                 $f.Utilizator = "$($p[6])\$($p[5])"; $f.TipLogon = [int](ConvertTo-ItaNumar $p[8]); $f.Ip = [string]$p[18]
                 $tip = switch ($f.TipLogon) { 2 { 'la tastatura' } 7 { 'deblocare' } 10 { 'RDP' } 11 { 'cache' } default { "tip $($f.TipLogon)" } }
                 $sum = "Autentificare reusita $($f.Utilizator) ($tip)"

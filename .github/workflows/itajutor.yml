@@ -31,7 +31,7 @@ jobs:
       - name: Surse de evenimente pe un Windows real (informativ)
         if: always()
         continue-on-error: true
-        run: .\tools\Test-ItaProviders.ps1
+        run: .\tools\Test-ItaProviders.ps1 -Sabloane
       - name: Diagnostic real pe runner (informativ)
         if: always()
         continue-on-error: true

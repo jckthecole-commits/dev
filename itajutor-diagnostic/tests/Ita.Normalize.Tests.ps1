@@ -79,4 +79,19 @@ Describe 'ConvertFrom-ItaRecord' {
         $e.Raw | Should -Match '<fisier \.pdf>'
         $e.Campuri.Mac | Should -BeExactly '00-1A-2B-3C-4D-5E'
     }
+    It 'SCM: eroarea unui serviciu din ServiciiIgnorate (updater) devine Warn; restul raman Error' {
+        $ctx = @{ ServiceMap = @{ 'Microsoft Edge Update Service (edgeupdate)' = 'edgeupdate'; 'ATLASmed Agent' = 'AtlasAgent' }; ServiciiIgnorate = @('gupdate', 'edgeupdate', 'GoogleUpdater*') }
+        $e = ConvertFrom-TestEv -P 'Service Control Manager' -Id 7000 -L 2 -Props @('Microsoft Edge Update Service (edgeupdate)', '%%1053') -Context $ctx
+        $e.Campuri.Serviciu | Should -BeExactly 'edgeupdate'
+        $e.Severity | Should -BeExactly 'Warn'
+        (ConvertFrom-TestEv -P 'Service Control Manager' -Id 7000 -L 2 -Props @('ATLASmed Agent', '%%1053') -Context $ctx).Severity | Should -BeExactly 'Error'
+    }
+    It '4624: conturile virtuale DWM-n / UMFD-n (SID S-1-5-90 / S-1-5-96) sunt ignorate, utilizatorii reali nu' {
+        $p = @('S-1-5-18', 'ATI-07$', 'SPITAL', '0x3e7', 'S-1-5-90-0-2', 'DWM-2', 'Window Manager', '0x1', 2)
+        @(ConvertFrom-TestEv -Log 'Security' -P 'Microsoft-Windows-Security-Auditing' -Id 4624 -Props $p).Count | Should -Be 0
+        $p[4] = 'S-1-5-96-0-2'; $p[5] = 'UMFD-2'; $p[6] = 'Font Driver Host'
+        @(ConvertFrom-TestEv -Log 'Security' -P 'Microsoft-Windows-Security-Auditing' -Id 4624 -Props $p).Count | Should -Be 0
+        $p[4] = 'S-1-5-21-1-2-3-1104'; $p[5] = 'ana.pop'; $p[6] = 'SPITAL'
+        (ConvertFrom-TestEv -Log 'Security' -P 'Microsoft-Windows-Security-Auditing' -Id 4624 -Props $p).Campuri.Utilizator | Should -BeExactly 'SPITAL\ana.pop'
+    }
 }

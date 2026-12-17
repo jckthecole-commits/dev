@@ -71,7 +71,11 @@ function Format-ItaText {
     $L.Add('=== FOTOGRAFIE ACUM ===')
     $gw = 'netestat'
     if ($a.FaraGateway -eq $true) { $gw = 'LIPSA (fara retea?)' }
-    elseif ($null -ne $a.GatewayRaspunde) { if ($a.GatewayRaspunde) { $gw = 'raspunde' } else { $gw = 'NU RASPUNDE' } }
+    elseif ($null -ne $a.GatewayRaspunde) {
+        if ($a.GatewayRaspunde) { $gw = 'raspunde' }
+        elseif ($a.DnsRaspunde -eq $true) { $gw = 'fara raspuns la ping (DNS merge: ping blocat?)' }
+        else { $gw = 'NU RASPUNDE' }
+    }
     $dns = 'netestat'
     if ($null -ne $a.DnsRaspunde) { if ($a.DnsRaspunde) { $dns = 'raspunde' } else { $dns = 'NU RASPUNDE' } }
     $L.Add((' Sistem  : pornit de {0} h | restart in asteptare: {1} | CPU {2}% | RAM liber {3}%' -f (Get-ItaFapt $a 'UptimeOre'), (Get-ItaFapt $a 'RestartInAsteptare'), (Get-ItaFapt $a 'CpuProcent'), (Get-ItaFapt $a 'RamLiberProcent')))
@@ -79,7 +83,9 @@ function Format-ItaText {
     $L.Add((' Procese : {0}' -f (Get-ItaFapt $a 'TopProcese')))
     $L.Add((' Retea   : IP {0} | gateway {1} {2} | DNS {3} {4} | unitati: {5}' -f (Get-ItaFapt $a 'Ip'), (Get-ItaFapt $a 'Gateway'), $gw, (Get-ItaFapt $a 'Dns'), $dns, (Get-ItaFapt $a 'UnitatiRetea' 'niciuna')))
     $L.Add((' Imprim. : spooler {0} | offline: {1} | cozi blocate: {2}' -f (Get-ItaFapt $a 'Spooler'), (Get-ItaFapt $a 'ImprimanteOffline' 'niciuna'), (Get-ItaFapt $a 'CoziBlocateText' 'niciuna')))
-    $L.Add((' Servicii Automatic oprite: {0} | Ora: decalaj {1} s fata de {2}' -f (Get-ItaFapt $a 'ServiciiAutoOprite' 'niciunul'), (Get-ItaFapt $a 'DecalajOraSec'), (Get-ItaFapt $a 'SursaOra')))
+    $ora = 'decalaj netestat (sursa: {0})' -f (Get-ItaFapt $a 'SursaOra')
+    if ($null -ne $a.DecalajOraSec) { $ora = 'decalaj {0} s fata de {1}' -f (Get-ItaFapt $a 'DecalajOraSec'), (Get-ItaFapt $a 'SursaOra') }
+    $L.Add((' Servicii Automatic oprite: {0} | Ora: {1}' -f (Get-ItaFapt $a 'ServiciiAutoOprite' 'niciunul'), $ora))
 
     # Subsol: colectori (+ timpi cu -Detaliat). Il calculam inainte, ca CRONOLOGIA sa primeasca exact liniile ramase.
     $col = @($Raport.Colectori)
@@ -95,7 +101,7 @@ function Format-ItaText {
 
     $ev = @($Raport.Evenimente)
     $loc = $MaxLinii - $L.Count - 1 - $subsol.Count
-    $alese = @($ev | Sort-Object -Property @{ Expression = { Get-ItaRangSeveritate $_.Severity }; Descending = $true }, @{ Expression = 'Last'; Descending = $true } | Select-Object -First ([math]::Max(0, $loc)) | Sort-Object First)
+    $alese = @($ev | Sort-Object -Property @{ Expression = { Get-ItaRangSeveritate $_.Severity }; Descending = $true }, @{ Expression = 'Last'; Descending = $true }, Provider, Id, Summary | Select-Object -First ([math]::Max(0, $loc)) | Sort-Object First, Provider, Id, Summary)
     $total = ($ev | Measure-Object -Property Count -Sum).Sum
     if (-not $total) { $total = 0 }
     $antet = '=== CRONOLOGIE (ultimele {0} h: {1} tipuri, {2} evenimente' -f $Raport.Ore, $ev.Count, $total

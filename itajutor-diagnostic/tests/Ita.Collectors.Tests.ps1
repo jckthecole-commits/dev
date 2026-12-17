@@ -127,6 +127,13 @@ Describe 'Colectori pe fixture-ul ATI-07' {
         $r.Acum.GatewayRaspunde | Should -BeTrue
         $r.Acum.DnsRaspunde | Should -BeTrue
         $r.Acum.UnitatiRetea | Should -Be @('Z: \\srv-fs01\date OK')
+        $r.Acum.GatewayCazut | Should -BeFalse
+    }
+    It 'Retea: gateway fara raspuns la ping dar DNS care raspunde = ping blocat, nu retea cazuta' {
+        Mock Test-ItaPing { $false }
+        (Get-ItaColRetea -De ([datetime]'2026-12-16T12:00:00')).Acum.GatewayCazut | Should -BeFalse
+        Mock Test-ItaDnsServer { $false }
+        (Get-ItaColRetea -De ([datetime]'2026-12-16T12:00:00')).Acum.GatewayCazut | Should -BeTrue
     }
     It 'Ora: sursa curatata si decalajul in secunde' {
         $r = Get-ItaColOra -De ([datetime]'2026-12-16T12:00:00')
@@ -177,7 +184,7 @@ Describe 'Colector care esueaza: o linie "indisponibil", nu un script cazut' {
         $cont.Stare | Should -BeExactly 'indisponibil'
         $cont.Eroare | Should -Match 'nicio sursa disponibila.*unauthorized'
         @($rez | Where-Object { $_.Nume -ne 'Cont' -and $_.Stare -ne 'ok' }).Count | Should -Be 0
-        $rap = Build-ItaRaport -Evenimente @($rez | ForEach-Object { $_.Evenimente }) -Acum @{} -Reguli $script:reguli -De $p.De -Pana $script:acumFix -Colectori $rez -Pc 'CARD-03' -DurataMs 1
+        $rap = ConvertTo-ItaRaport -Evenimente @($rez | ForEach-Object { $_.Evenimente }) -Acum @{} -Reguli $script:reguli -De $p.De -Pana $script:acumFix -Colectori $rez -Pc 'CARD-03' -DurataMs 1
         $text = Format-ItaText -Raport $rap
         ($text -join "`n") | Should -Match 'COLECTORI: 11/12 ok \| indisponibil: Cont \| Cont: nicio sursa disponibila'
         $rap.Cauze[0].Regula | Should -BeExactly 'PIERDERE-CURENT'
@@ -258,7 +265,7 @@ Describe 'Save-ItaRaport' {
             Set-Content -LiteralPath (Join-Path $dir "$n.json") -Value '{}'
             Set-Content -LiteralPath (Join-Path $dir "$n.txt") -Value 'x'
         }
-        $rap = Build-ItaRaport -Evenimente @() -Acum @{} -Reguli $script:reguli -De $script:acumFix.AddHours(-1) -Pana $script:acumFix -Colectori @() -Pc 'ATI-07' -DurataMs 1
+        $rap = ConvertTo-ItaRaport -Evenimente @() -Acum @{} -Reguli $script:reguli -De $script:acumFix.AddHours(-1) -Pana $script:acumFix -Colectori @() -Pc 'ATI-07' -DurataMs 1
         $f = Save-ItaRaport -Raport $rap -Dosar $dir -Text @('linia 1') -Pastreaza 20
         Test-Path -LiteralPath $f | Should -BeTrue
         @(Get-ChildItem -LiteralPath $dir -Filter '*.json').Count | Should -Be 20

@@ -3,7 +3,8 @@
 
 BeforeDiscovery {
     $root = Split-Path -Parent $PSScriptRoot
-    $scripturi = @(Get-ChildItem -LiteralPath $root -Recurse -File -Include '*.ps1', '*.psd1' | ForEach-Object { @{ Cale = $_.FullName; Nume = $_.FullName.Substring($root.Length + 1) } })
+    # Filtru dupa extensie, nu -Include: Windows PowerShell 5.1 ignora -Include impreuna cu -LiteralPath.
+    $scripturi = @(Get-ChildItem -LiteralPath $root -Recurse -File | Where-Object { $_.Extension -in '.ps1', '.psd1' } | ForEach-Object { @{ Cale = $_.FullName; Nume = $_.FullName.Substring($root.Length + 1) } })
 }
 
 BeforeAll {
@@ -14,7 +15,7 @@ BeforeAll {
         $ast = [System.Management.Automation.Language.Parser]::ParseFile($Cale, [ref]$tok, [ref]$err)
         [pscustomobject]@{ Ast = $ast; Erori = @($err); Tokeni = @($tok) }
     }
-    $script:toate = @(Get-ChildItem -LiteralPath $script:root -Recurse -File -Include '*.ps1', '*.psd1')
+    $script:toate = @(Get-ChildItem -LiteralPath $script:root -Recurse -File | Where-Object { $_.Extension -in '.ps1', '.psd1' })
     $script:eTest = { param($f) $f.FullName.Substring($script:root.Length) -match '^[\\/]tests[\\/]' }
     $script:livrate = @($script:toate | Where-Object { -not (& $script:eTest $_) })
 }
@@ -38,14 +39,15 @@ Describe 'Parser PowerShell: <Nume>' -ForEach $scripturi {
                 }, $true))
         $gasite.Count | Should -Be 0 -Because (($gasite | ForEach-Object { "linia $($_.Extent.StartLineNumber): $($_.Extent.Text)" }) -join '; ')
     }
-    It 'nu foloseste parametri aparuti dupa 5.1 (-AsHashtable, -AsByteStream, -Top, -TimeoutSeconds, Join-Path cu 3 parti)' {
+    It 'nu foloseste parametri aparuti dupa 5.1 (-AsHashtable, -AsByteStream, -Top, -TimeoutSeconds, Join-Path cu 3 parti) si nici -Include cu -LiteralPath (ignorat in 5.1)' {
         $ast = (Get-Ast $Cale).Ast
         $noi = @{ 'ConvertFrom-Json' = 'AsHashtable', 'Depth'; 'Get-Content' = @('AsByteStream'); 'Set-Content' = @('AsByteStream'); 'Sort-Object' = 'Top', 'Bottom', 'Stable'; 'Test-Connection' = 'TimeoutSeconds', 'TargetName'; 'Join-Path' = @('AdditionalChildPath'); 'Select-Object' = @('CaseInsensitive'); 'Get-Date' = @('AsUTC'); 'Import-PowerShellDataFile' = @('SkipLimitCheck') }
         $gasite = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true) | Where-Object {
                 $c = $_.GetCommandName()
                 $param = @($_.CommandElements | Where-Object { $_ -is [System.Management.Automation.Language.CommandParameterAst] } | ForEach-Object { $_.ParameterName })
                 ($c -and $noi.ContainsKey($c) -and @($param | Where-Object { $noi[$c] -contains $_ }).Count) -or
-                ($c -eq 'Join-Path' -and @($_.CommandElements | Select-Object -Skip 1 | Where-Object { $_ -isnot [System.Management.Automation.Language.CommandParameterAst] }).Count -gt 2)
+                ($c -eq 'Join-Path' -and @($_.CommandElements | Select-Object -Skip 1 | Where-Object { $_ -isnot [System.Management.Automation.Language.CommandParameterAst] }).Count -gt 2) -or
+                ($c -in 'Get-ChildItem', 'gci', 'dir', 'ls' -and $param -contains 'LiteralPath' -and $param -contains 'Include')
             })
         $gasite.Count | Should -Be 0 -Because (($gasite | ForEach-Object { "linia $($_.Extent.StartLineNumber): $($_.Extent.Text)" }) -join '; ')
     }
@@ -53,7 +55,7 @@ Describe 'Parser PowerShell: <Nume>' -ForEach $scripturi {
 
 Describe 'Fisiere text: doar ASCII (Windows PowerShell 5.1 citeste fisierele fara BOM ca ANSI)' {
     It 'toate fisierele sursa, regulile, fixture-urile si documentatia sunt ASCII, fara BOM' {
-        $text = @(Get-ChildItem -LiteralPath $script:root -Recurse -File -Include '*.ps1', '*.psd1', '*.json', '*.md', '*.txt', '*.yml')
+        $text = @(Get-ChildItem -LiteralPath $script:root -Recurse -File | Where-Object { $_.Extension -in '.ps1', '.psd1', '.json', '.md', '.txt', '.yml' })
         $text.Count | Should -BeGreaterThan 20
         $rele = foreach ($f in $text) {
             $b = [System.IO.File]::ReadAllBytes($f.FullName)

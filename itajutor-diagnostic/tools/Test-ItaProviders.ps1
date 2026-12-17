@@ -25,24 +25,35 @@ foreach ($s in Get-ItaSursa) {
     }
     catch { $stare += 'jurnal LIPSA'; $probleme++ }
     $provideri = @($s.Provider | Where-Object { $_ })
-    if (-not $provideri.Count) { $provideri = @($s.DoarProvider | Where-Object { $_ -and $_ -notmatch '\*' }) }
+    # DoarProvider = nume alternative (ex. BugCheck este doar numele afisat al providerului WER): ajunge unul.
+    $alternative = $false
+    if (-not $provideri.Count) { $provideri = @($s.DoarProvider | Where-Object { $_ -and $_ -notmatch '\*' }); $alternative = $true }
+    $gasiti = 0
     foreach ($nume in $provideri) {
-        try {
-            $p = Get-WinEvent -ListProvider $nume -ErrorAction Stop
-            $definite = @($p.Events | ForEach-Object { [int]$_.Id })
-            $lipsa = @($ids | Where-Object { $definite -notcontains [int]$_ })
-            # Providerii clasici (EventLog, User32, Tcpip, disk, MsiInstaller...) nu au manifest cu ID-uri.
-            if ($lipsa.Count -and $definite.Count) { $stare += ('{0}: ID-uri absente din manifest: {1}' -f $nume, ($lipsa -join ',')); $probleme++ }
-            if ($Sabloane) {
-                foreach ($e in @($p.Events | Where-Object { $ids -contains [int]$_.Id })) {
-                    $campuri = @([regex]::Matches([string]$e.Template, 'name="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
-                    $i = 0
-                    '    {0} {1} v{2}: {3}' -f $nume, $e.Id, $e.Version, (@($campuri | ForEach-Object { '{0}={1}' -f ($i++), $_ }) -join ' ')
-                }
+        try { $p = Get-WinEvent -ListProvider $nume -ErrorAction Stop }
+        catch { if (-not $alternative) { $stare += "provider $nume LIPSA"; $probleme++ }; continue }
+        $gasiti++
+        # Providerii clasici (fisier de mesaje) dau ID-ul pe 32 de biti, cu severitatea in bitii de sus; Windows afiseaza
+        # doar cei 16 biti de jos. Unii provideri nu isi pot lista evenimentele deloc (exceptie la citire).
+        $evp = @()
+        try { $evp = @($p.Events) } catch { $evp = @() }
+        $definite = @($evp | ForEach-Object { [long]$_.Id -band 0xFFFF })
+        $lipsa = @($ids | Where-Object { $definite -notcontains [long]$_ })
+        if (-not $evp.Count) { if ($ids.Count) { $stare += ('{0}: nu isi listeaza evenimentele (ID-urile nu pot fi verificate aici)' -f $nume) } }
+        elseif ($lipsa.Count) {
+            $exemple = (@($definite | Sort-Object -Unique | Select-Object -First 8) -join ',')
+            if ($p.Id -eq [guid]::Empty) { $stare += ('{0}: provider clasic, ID-uri nelistate (posibil normal): {1} [listate: {2}]' -f $nume, ($lipsa -join ','), $exemple) }
+            else { $stare += ('{0} {1}: ID-uri absente din manifest: {2} [listate: {3}]' -f $nume, $p.Id, ($lipsa -join ','), $exemple); $probleme++ }
+        }
+        if ($Sabloane) {
+            foreach ($e in @($evp | Where-Object { $ids -contains ([long]$_.Id -band 0xFFFF) })) {
+                $campuri = @([regex]::Matches([string]$e.Template, 'name="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+                $i = 0
+                '    {0} {1} v{2}: {3}' -f $nume, ([long]$e.Id -band 0xFFFF), $e.Version, (@($campuri | ForEach-Object { '{0}={1}' -f ($i++), $_ }) -join ' ')
             }
         }
-        catch { $stare += "provider $nume LIPSA"; $probleme++ }
     }
+    if ($alternative -and $provideri.Count -and -not $gasiti) { $stare += ('niciun provider gasit dintre: ' + ($provideri -join ', ')); $probleme++ }
     if (-not $provideri.Count) { $stare += 'provider variabil (verificare manuala)' }
     if ($s.Verificat -eq $false) { $stare += 'NEVERIFICAT in cod' }
     if (-not $stare.Count) { $stare = @('OK') }

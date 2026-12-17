@@ -184,8 +184,8 @@ ITAjutor Diagnostic 1.0.0 | PC CARD-03 | user SPITAL\ion.vasile | 2026-12-17 12:
  Servicii Automatic oprite: niciunul | Ora: decalaj -0.4 s fata de DC01.spital.local
 === CRONOLOGIE (ultimele 24 h: 7 tipuri, 8 evenimente) ===
  12-16 16:20 INFO Dispozitive Kernel-PnP 400: Dispozitiv configurat: HID\VID_046D&PID_C077 (input.inf)
- 11:02       EROR Restart     EventLog 6008: Oprirea anterioara a PC-ului a fost neasteptata
  11:02       INFO Restart     EventLog 6005: Windows a pornit
+ 11:02       EROR Restart     EventLog 6008: Oprirea anterioara a PC-ului a fost neasteptata
  11:02       CRIT Restart     Kernel-Power 41: Repornire fara oprire curata (curent cazut sau PC blocat)
  11:02       EROR GPO         GroupPolicy 1129 x2: GPO: nu exista conexiune la controlerul de domeniu
  11:03       EROR GPO         GroupPolicy 1055: GPO: numele calculatorului nu a putut fi rezolvat (DNS/domeniu)

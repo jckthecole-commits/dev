@@ -108,7 +108,7 @@ Describe 'Limite si cazuri speciale' {
                 if ($i % 50 -eq 0) { $sev = 'Critical' }
                 ConvertTo-ItaEvent -Time ([datetime]'2026-12-17T00:00:00').AddMinutes($i * 2) -Category 'Aplicatii' -Severity $sev -Provider ('Prov' + $i) -Id $i -Summary ('eveniment {0}' -f $i)
             })
-        $rap = Build-ItaRaport -Evenimente $ev -Acum @{} -Reguli $script:reguli -De ([datetime]'2026-12-16T12:00:00') -Pana ([datetime]'2026-12-17T23:59:00') -Colectori @() -Pc 'TEST-01' -DurataMs 1
+        $rap = ConvertTo-ItaRaport -Evenimente $ev -Acum @{} -Reguli $script:reguli -De ([datetime]'2026-12-16T12:00:00') -Pana ([datetime]'2026-12-17T23:59:00') -Colectori @() -Pc 'TEST-01' -DurataMs 1
         $t = @(Format-ItaText -Raport $rap)
         $t.Count | Should -BeLessOrEqual 60
         ($t -join "`n") | Should -Match 'afisate cele mai grave'
@@ -120,8 +120,16 @@ Describe 'Limite si cazuri speciale' {
         @($l | Where-Object { $_ -match '^ \d' }).Count | Should -Be 1
         $l[-1] | Should -Match '1129 x2:'
     }
+    It 'FOTOGRAFIE: gateway fara ping dar cu DNS functional si ora fara decalaj masurat sunt explicate' {
+        $acum = @{ Ip = '10.1.0.15'; Gateway = '10.1.0.1'; GatewayRaspunde = $false; DnsRaspunde = $true; SursaOra = 'VM IC Time Synchronization Provider' }
+        $rap = ConvertTo-ItaRaport -Evenimente @() -Acum $acum -Reguli $script:reguli -De ([datetime]'2026-12-17T00:00:00') -Pana ([datetime]'2026-12-17T12:00:00') -Colectori @() -Pc 'ATI-07' -DurataMs 1
+        $t = (Format-ItaText -Raport $rap) -join "`n"
+        $t | Should -Match 'gateway 10\.1\.0\.1 fara raspuns la ping \(DNS merge: ping blocat\?\)'
+        $t | Should -Match 'Ora: decalaj netestat \(sursa: VM IC Time Synchronization Provider\)'
+        $t | Should -Not -Match 'n/a s'
+    }
     It 'OneLine nu poate fi rupt de un "|" sau de un rand nou in verdict' {
-        $rap = Build-ItaRaport -Evenimente @() -Acum @{ Utilizator = "SPITAL\a|b" } -Reguli $script:reguli -De ([datetime]'2026-12-17T00:00:00') -Pana ([datetime]'2026-12-17T12:00:00') -Colectori @() -Pc 'PC|X' -DurataMs 1
+        $rap = ConvertTo-ItaRaport -Evenimente @() -Acum @{ Utilizator = "SPITAL\a|b" } -Reguli $script:reguli -De ([datetime]'2026-12-17T00:00:00') -Pana ([datetime]'2026-12-17T12:00:00') -Colectori @() -Pc 'PC|X' -DurataMs 1
         $rap.Cauze[0].Verdict = "rand1`nrand2 | x"
         $o = Format-ItaOneLine -Raport $rap
         @($o -split "`n").Count | Should -Be 1

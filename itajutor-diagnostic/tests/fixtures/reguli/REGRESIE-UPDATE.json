@@ -7,7 +7,8 @@
  "Context": {
   "ServiceMap": {
    "Print Spooler": "Spooler",
-   "ATLASmed Agent": "AtlasAgent"
+   "ATLASmed Agent": "AtlasAgent",
+   "Microsoft Edge Update Service (edgeupdate)": "edgeupdate"
   },
   "Imprimante": [
    "HP LaserJet ATI-1",
@@ -272,6 +273,37 @@
       "restart",
       "",
       "SPITAL\\ana.pop"
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "driver nou la pornire urmat doar de eroarea unui updater ignorat (edgeupdate 7000)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:40:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7045,
+     "L": 4,
+     "Props": [
+      "Mellanox WinOF-2 Networking Driver",
+      "C:\\Windows\\System32\\drivers\\mlx5.sys",
+      "kernel mode driver",
+      "demand start",
+      "LocalSystem"
+     ]
+    },
+    {
+     "T": "2026-12-17T08:42:10",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7000,
+     "L": 2,
+     "Props": [
+      "Microsoft Edge Update Service (edgeupdate)",
+      "%%1053"
      ]
     }
    ]

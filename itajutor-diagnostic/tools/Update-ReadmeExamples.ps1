@@ -54,13 +54,21 @@ foreach ($nume in $blocuri.Keys) {
     if (-not $m.Success) { $rau += "$nume (marcaj lipsa)"; continue }
     $nou = (@($blocuri[$nume]) -join $nl) + $nl
     $vechi = $m.Groups[2].Value
-    $egal = ($vechi -replace '\r\n', "`n") -eq ($nou -replace '\r\n', "`n")
-    if (-not $egal -and $nume -eq 'json-fragment') {
+    $va = $vechi -replace '\r\n', "`n"
+    $vb = $nou -replace '\r\n', "`n"
+    if ($va -ne $vb -and $nume -eq 'json-fragment') {
         # JSON: comparatie semantica (Windows PowerShell 5.1 si PowerShell 7 indenteaza diferit).
-        try { $egal = (($vechi | ConvertFrom-Json) | ConvertTo-Json -Depth 8 -Compress) -eq (($nou | ConvertFrom-Json) | ConvertTo-Json -Depth 8 -Compress) } catch { $egal = $false }
+        try { $va = ($vechi | ConvertFrom-Json) | ConvertTo-Json -Depth 8 -Compress; $vb = ($nou | ConvertFrom-Json) | ConvertTo-Json -Depth 8 -Compress } catch { $va = 'JSON invalid in README' }
     }
-    if ($egal) { continue }
+    if ($va -eq $vb) { continue }
     $rau += $nume
+    if ($Verifica) {
+        # Unde difera: primul caracter diferit, cu context (util cand difera doar pe alta versiune de PowerShell).
+        $i = 0
+        while ($i -lt [math]::Min($va.Length, $vb.Length) -and $va[$i] -eq $vb[$i]) { $i++ }
+        $st = [math]::Max(0, $i - 60)
+        Write-Warning ('{0}: difera la caracterul {1}{2}  README: {3}{2}  acum  : {4}' -f $nume, $i, [Environment]::NewLine, $va.Substring($st, [math]::Min(180, $va.Length - $st)), $vb.Substring($st, [math]::Min(180, $vb.Length - $st)))
+    }
     if (-not $Verifica) { $text = $text.Substring(0, $m.Groups[2].Index) + $nou + $text.Substring($m.Groups[3].Index) }
 }
 if ($Verifica) {

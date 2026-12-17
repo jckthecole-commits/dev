@@ -211,7 +211,7 @@ function Merge-ItaEveniment {
     [CmdletBinding()]
     param([AllowEmptyCollection()][object[]]$Evenimente = @())
     $grupuri = [ordered]@{}
-    foreach ($e in ($Evenimente | Sort-Object Time)) {
+    foreach ($e in ($Evenimente | Sort-Object Time, Provider, Id, Summary)) {
         $cheie = '{0}|{1}|{2}' -f $e.Provider, $e.Id, (($e.Summary.ToLowerInvariant() -replace '\d+', '#') -replace '\s+', ' ')
         if (-not $grupuri.Contains($cheie)) { $grupuri[$cheie] = $e.PSObject.Copy(); continue }
         $g = $grupuri[$cheie]

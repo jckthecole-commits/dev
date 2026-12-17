@@ -9,7 +9,7 @@
 #   Sabloane: si {Grup} (valoarea dupa care s-a grupat), {Numar}, {Ora} (prima dovada) si orice fapt ACUM.
 # Fapte ACUM: UptimeOre, UptimeZile, RestartInAsteptare, CpuProcent, RamLiberProcent, ProcesTop, TopProcese, Utilizator,
 #   DiscSistem, DiscSistemLiberProcent, DiscSistemLiberGB, Discuri, DiscFizicProbleme, Ip, IpApipa, Gateway, Dns,
-#   FaraGateway, GatewayRaspunde, DnsRaspunde, UnitatiRetea, UnitatiDeconectate, Spooler, SpoolerRuleaza, ImprimanteOffline,
+#   FaraGateway, GatewayRaspunde, GatewayCazut (nu raspunde si DNS-ul nu confirma reteaua), DnsRaspunde, UnitatiRetea, UnitatiDeconectate, Spooler, SpoolerRuleaza, ImprimanteOffline,
 #   CoziBlocate, CoziBlocateText, ServiciiAutoOprite, SursaOra, DecalajOraSec, DecalajOraAbsSec
 @{
     Versiune = '1.0.0'
@@ -179,7 +179,7 @@
             Scor     = 75
             Conditii = @(
                 @{ Oricare = @(
-                        @{ Acum = 'GatewayRaspunde'; Egal = $false; Text = 'gateway-ul {Gateway} nu raspunde la ping' }
+                        @{ Acum = 'GatewayCazut'; Egal = $true; Text = 'gateway-ul {Gateway} nu raspunde la ping si nici DNS-ul nu confirma reteaua' }
                         @{ Acum = 'DnsRaspunde'; Egal = $false; Text = 'serverul DNS {Dns} nu raspunde' }
                         @{ Acum = 'IpApipa'; Egal = $true; Text = 'adresa {Ip} este APIPA (nu s-a primit IP de la DHCP)' }
                         @{ Acum = 'FaraGateway'; Egal = $true; Text = 'PC-ul nu are gateway: cablu de retea scos, Wi-Fi oprit sau DHCP cazut' }

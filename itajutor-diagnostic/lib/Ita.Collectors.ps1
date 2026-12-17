@@ -227,7 +227,7 @@ function Get-ItaColServicii {
     }
     catch { Write-Error "servicii: $($_.Exception.Message)" }
     $ev = @()
-    try { $ev = @(Get-ItaEvenimentCategorie -Categorie 'Servicii' -De $De -Max $Max -Context @{ ServiceMap = $harta } -Detaliat:$Detaliat) } catch { Write-Error $_.Exception.Message }
+    try { $ev = @(Get-ItaEvenimentCategorie -Categorie 'Servicii' -De $De -Max $Max -Context @{ ServiceMap = $harta; ServiciiIgnorate = @($Config.ServiciiIgnorate) } -Detaliat:$Detaliat) } catch { Write-Error $_.Exception.Message }
     [pscustomobject]@{ Evenimente = $ev; Acum = $acum }
 }
 
@@ -293,6 +293,8 @@ function Get-ItaColRetea {
             $rasp = Test-ItaDnsServer -Nume ([string]$cs.Domain) -Server ([string]$acum.Dns[0])
             if ($null -ne $rasp) { $acum.DnsRaspunde = $rasp }
         }
+        # Ping-ul spre gateway poate fi blocat de firewall: daca serverul DNS raspunde, reteaua merge.
+        $acum.GatewayCazut = ($acum.GatewayRaspunde -eq $false -and $acum.DnsRaspunde -ne $true)
     }
     catch { Write-Error "IP/gateway/DNS: $($_.Exception.Message)" }
     try {

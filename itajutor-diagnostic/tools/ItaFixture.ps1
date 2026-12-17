@@ -135,10 +135,12 @@ function Get-ItaRaportDinFixture {
     $fx = Get-ItaFixture -Cale $Cale
     # Un jurnal inaccesibil/lipsa nu produce evenimente, ca pe un PC real.
     $lipsa = @($fx.JurnaleInaccesibile) + @($fx.JurnaleLipsa)
+    # Ca in colectorul Servicii: lista de servicii ignorate ajunge la normalizare.
+    $fx.Context.ServiciiIgnorate = @($Reguli.ServiciiIgnorate)
     $ev = @($fx.Inregistrari | Where-Object { $lipsa -notcontains $_.LogName } | ConvertFrom-ItaRecord -Context $fx.Context -Detaliat:$Detaliat)
     $col = @(Get-ItaColectoriFixture -Fixture $fx -Evenimente $ev)
     $durata = [long](($col | Measure-Object -Property Ms -Maximum).Maximum) + 350
-    Build-ItaRaport -Evenimente $ev -Acum $fx.Snapshot -Reguli $Reguli -De $fx.Acum.AddHours(-$fx.Ore) -Pana $fx.Acum -Colectori $col -Pc $fx.Pc -DurataMs $durata
+    ConvertTo-ItaRaport -Evenimente $ev -Acum $fx.Snapshot -Reguli $Reguli -De $fx.Acum.AddHours(-$fx.Ore) -Pana $fx.Acum -Colectori $col -Pc $fx.Pc -DurataMs $durata
 }
 
 function Invoke-ItaScenariu {
@@ -154,6 +156,7 @@ function Invoke-ItaScenariu {
         foreach ($k in @($s.Keys)) { $acum[$k] = $s[$k] }
     }
     $ctx = Get-ItaContextFixture $j.Context
+    $ctx.ServiciiIgnorate = @($Reguli.ServiciiIgnorate)
     $pana = ConvertTo-ItaDate $j.Acum
     $ev = @(@($caz.Evenimente) | Where-Object { $_ } | ConvertTo-ItaFakeRecord | ConvertFrom-ItaRecord -Context $ctx)
     [pscustomobject]@{
