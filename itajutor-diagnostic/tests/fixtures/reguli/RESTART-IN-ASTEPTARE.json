@@ -1,0 +1,41 @@
+{
+ "Regula": "RESTART-IN-ASTEPTARE",
+ "Descriere": "Restart in asteptare sau PC pornit de peste 14 zile",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "Windows asteapta restart",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "RestartInAsteptare": true
+   }
+  },
+  {
+   "Nume": "pornit de 23 de zile",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "UptimeOre": 552.0,
+    "UptimeZile": 23.0
+   }
+  },
+  {
+   "Nume": "restart recent, nimic in asteptare",
+   "Asteptat": false,
+   "Evenimente": []
+  }
+ ]
+}

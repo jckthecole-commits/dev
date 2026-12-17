@@ -1,0 +1,182 @@
+{
+ "Regula": "DISC-DEFECT",
+ "Descriere": "Disc pe moarte: disk 7/51, sau 129/153 repetat (>=3), sau SMART",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "disk 7: sector defect",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:15:02",
+     "Log": "System",
+     "P": "disk",
+     "Id": 7,
+     "L": 2,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    }
+   ],
+   "Cheie": "Harddisk0"
+  },
+  {
+   "Nume": "disk 153 de 3 ori",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:00:11",
+     "Log": "System",
+     "P": "disk",
+     "Id": 153,
+     "L": 3,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    },
+    {
+     "T": "2026-12-17T10:20:40",
+     "Log": "System",
+     "P": "disk",
+     "Id": 153,
+     "L": 3,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:00:03",
+     "Log": "System",
+     "P": "disk",
+     "Id": 153,
+     "L": 3,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    }
+   ],
+   "Cheie": "Harddisk0"
+  },
+  {
+   "Nume": "storahci 129 de 3 ori (resetari controler)",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:01:00",
+     "Log": "System",
+     "P": "storahci",
+     "Id": 129,
+     "L": 3,
+     "Props": [
+      "\\Device\\RaidPort0"
+     ]
+    },
+    {
+     "T": "2026-12-17T09:31:10",
+     "Log": "System",
+     "P": "storahci",
+     "Id": 129,
+     "L": 3,
+     "Props": [
+      "\\Device\\RaidPort0"
+     ]
+    },
+    {
+     "T": "2026-12-17T10:02:45",
+     "Log": "System",
+     "P": "storahci",
+     "Id": 129,
+     "L": 3,
+     "Props": [
+      "\\Device\\RaidPort0"
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "SMART: disc fizic Pred Fail",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "DiscFizicProbleme": [
+     "WDC WD10EZEX-08WN4A0: Pred Fail"
+    ]
+   }
+  },
+  {
+   "Nume": "disk 153 doar de 2 ori (reincercare izolata)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:00:11",
+     "Log": "System",
+     "P": "disk",
+     "Id": 153,
+     "L": 3,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:40:00",
+     "Log": "System",
+     "P": "disk",
+     "Id": 153,
+     "L": 3,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "disk 7 in afara ferestrei (acum 2 zile)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-15T09:00:00",
+     "Log": "System",
+     "P": "disk",
+     "Id": 7,
+     "L": 2,
+     "Props": [
+      "\\Device\\Harddisk0\\DR0",
+      "0x5f5d8c0",
+      "0",
+      "\\Device\\00000039"
+     ]
+    }
+   ]
+  }
+ ]
+}

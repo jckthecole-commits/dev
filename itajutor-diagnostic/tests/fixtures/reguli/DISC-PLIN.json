@@ -1,0 +1,42 @@
+{
+ "Regula": "DISC-PLIN",
+ "Descriere": "Disc sistem sub 10% sau sub 5 GB liberi",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "6% liber",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "DiscSistemLiberProcent": 6,
+    "DiscSistemLiberGB": 14.2
+   }
+  },
+  {
+   "Nume": "SSD mic: 12% dar 3.1 GB",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "DiscSistemLiberProcent": 12,
+    "DiscSistemLiberGB": 3.1
+   }
+  },
+  {
+   "Nume": "38% liber",
+   "Asteptat": false,
+   "Evenimente": []
+  }
+ ]
+}

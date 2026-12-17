@@ -1,0 +1,228 @@
+{
+ "Regula": "PIERDERE-CURENT",
+ "Descriere": "Kernel-Power 41 fara cod BugCheck si fara User32 1074 in cele 2 minute dinainte",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "41 fara 1074",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:02:38",
+     "Log": "System",
+     "P": "EventLog",
+     "Id": 6008,
+     "L": 2,
+     "Props": [
+      "10:48:12",
+      "17.12.2026"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:02:44",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "1074 cu 7 minute inainte (nu e legat de oprire)",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:55:00",
+     "Log": "System",
+     "P": "User32",
+     "Id": 1074,
+     "L": 4,
+     "Props": [
+      "C:\\Windows\\System32\\RuntimeBroker.exe (ATI-07)",
+      "ATI-07",
+      "Other (Planned)",
+      "0x80000000",
+      "restart",
+      "",
+      "SPITAL\\ana.pop"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:02:44",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "1074 cu 1 minut inainte: restart cerut, nu pana de curent",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:01:40",
+     "Log": "System",
+     "P": "User32",
+     "Id": 1074,
+     "L": 4,
+     "Props": [
+      "C:\\Windows\\System32\\RuntimeBroker.exe (ATI-07)",
+      "ATI-07",
+      "Other (Planned)",
+      "0x80000000",
+      "restart",
+      "",
+      "SPITAL\\ana.pop"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:02:44",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "41 cu cod BugCheck (ecran albastru, alta regula)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:02:44",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      159,
+      3,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "oprire curata: doar 1074 + 6006",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T07:29:30",
+     "Log": "System",
+     "P": "User32",
+     "Id": 1074,
+     "L": 4,
+     "Props": [
+      "C:\\Windows\\System32\\RuntimeBroker.exe (ATI-07)",
+      "ATI-07",
+      "Other (Planned)",
+      "0x80000000",
+      "restart",
+      "",
+      "SPITAL\\ana.pop"
+     ]
+    },
+    {
+     "T": "2026-12-17T07:29:41",
+     "Log": "System",
+     "P": "EventLog",
+     "Id": 6006,
+     "L": 4,
+     "Props": []
+    }
+   ]
+  }
+ ]
+}

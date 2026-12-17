@@ -1,0 +1,34 @@
+Run commands: PowerShell, 17 devices, as agent
+--- ATI-01 ---
+ITAJUTOR | ATI-01 | SPITAL\maria.ilie | 88 | Regresie dupa instalare: KB5050000 (instalat la 08:40) a fost urmat de erori noi | Suspect principal: KB5050000. Verifica daca si alte PC-uri au aceeasi problema (Analyze-Fleet); dezinstaleaza update-ul/programul sau fa rollback la driver s... | REGRESIE-UPDATE | 2026-12-17T08:40 | KB5050000
+--- ATI-02 ---
+ITAJUTOR | ATI-02 | SPITAL\dan.radu | 88 | Regresie dupa instalare: KB5050000 (instalat la 08:42) a fost urmat de erori noi | Suspect principal: KB5050000. Verifica daca si alte PC-uri au aceeasi problema (Analyze-Fleet); dezinstaleaza update-ul/programul sau fa rollback la driver s... | REGRESIE-UPDATE | 2026-12-17T08:42 | KB5050000
+--- ATI-03 ---
+ITAJUTOR | ATI-03 | SPITAL\ana.pop | 70 | Aplicatia EXCEL.EXE cade sau se blocheaza repetat (3 ori): problema aplicatiei, nu a PC-ului | Contacteaza furnizorul aplicatiei EXCEL.EXE (modul mso20win32client.dll, cod 0xC0000005) | APLICATIE-INSTABILA | 2026-12-17T07:10 | EXCEL.EXE
+ATI-03: ITAJUTOR | ATI-03 | SPITAL\ana.pop | 88 | Regresie dupa instalare: KB5050000 (instalat la 08:47) a fost urmat de erori noi | Suspect principal: KB5050000. Verifica daca si alte PC-uri au aceeasi problema (Analyze-Fleet); dezinstaleaza update-ul/programul sau fa rollback la driver s... | REGRESIE-UPDATE | 2026-12-17T08:47 | KB5050000
+--- ATI-04 ---
+ITAJUTOR | ATI-04 | SPITAL\ioana.matei | 88 | Regresie dupa instalare: KB5050000 (instalat la 08:51) a fost urmat de erori noi | Suspect principal: KB5050000. Verifica daca si alte PC-uri au aceeasi problema (Analyze-Fleet); dezinstaleaza update-ul/programul sau fa rollback la driver s... | REGRESIE-UPDATE | 2026-12-17T08:51 | KB5050000
+--- ATI-05 ---
+ITAJUTOR | ATI-05 | - | 88 | Regresie dupa instalare: KB5050000 (instalat la 09:02) a fost urmat de erori noi | Suspect principal: KB5050000. Verifica daca si alte PC-uri au aceeasi problema (Analyze-Fleet); dezinstaleaza update-ul/programul sau fa rollback la driver s... | REGRESIE-UPDATE | 2026-12-17T09:02 | KB5050000
+--- CARD-01 ---
+ITAJUTOR | CARD-01 | SPITAL\ion.vasile | 90 | Pierdere de curent sau blocare dura: PC-ul s-a oprit fara shutdown (opriri: 1) | Verifica UPS-ul (baterie, led de eroare), priza si prelungitorul; intreaba daca s-a luat curentul sau daca PC-ul a fost oprit din buton. Daca se repeta fara... | PIERDERE-CURENT | 2026-12-17T11:02 | -
+--- CARD-02 ---
+ITAJUTOR | CARD-02 | SPITAL\elena.stan | 90 | Pierdere de curent sau blocare dura: PC-ul s-a oprit fara shutdown (opriri: 1) | Verifica UPS-ul (baterie, led de eroare), priza si prelungitorul; intreaba daca s-a luat curentul sau daca PC-ul a fost oprit din buton. Daca se repeta fara... | PIERDERE-CURENT | 2026-12-17T11:03 | -
+--- CARD-04 ---
+ITAJUTOR | CARD-04 | - | 90 | Pierdere de curent sau blocare dura: PC-ul s-a oprit fara shutdown (opriri: 1) | Verifica UPS-ul (baterie, led de eroare), priza si prelungitorul; intreaba daca s-a luat curentul sau daca PC-ul a fost oprit din buton. Daca se repeta fara... | PIERDERE-CURENT | 2026-12-17T11:04 | -
+--- RECEPTIE-01 ---
+ITAJUTOR | RECEPTIE-01 | SPITAL\recep1 | 60 | Coada de imprimare blocata: \\srv-print01\HP-REC-1 | Ruleaza Fix-CoadaPrintare (sterge joburile blocate si reporneste spooler-ul); verifica imprimanta (hartie, blocaj, eroare pe ecran). | COADA-BLOCATA | - | \\srv-print01\HP-REC-1
+--- RECEPTIE-02 ---
+ITAJUTOR | RECEPTIE-02 | SPITAL\recep2 | 82 | Driver de imprimanta defect: spooler-ul cade si serviciul de imprimare raporteaza erori (modul hpcui6.dll) | Ruleaza Fix-Imprimanta (reporneste spooler-ul, curata driverul hpcui6.dll); daca revine, reinstaleaza driverul imprimantei \\srv-print01\HP-REC-1 de la pr... | DRIVER-IMPRIMANTA | 2026-12-17T10:31 | \\srv-print01\HP-REC-1
+--- LAB-05 ---
+ITAJUTOR | LAB-05 | SPITAL\lab.user | 50 | Imprimanta offline: \\srv-print01\HP-LAB-1 | Verifica imprimanta: alimentare, cablu de retea/USB, eroare pe ecran; daca e de retea, verifica ca raspunde la ping. Debifeaza "Use printer offline". | IMPRIMANTA-OFFLINE | - | \\srv-print01\HP-LAB-1
+--- LAB-03 ---
+ITAJUTOR | LAB-03 | SPITAL\lab.user | 95 | Disc pe moarte: sectoare defecte, erori de citire sau resetari repetate ale controlerului | URGENT: backup ACUM (Desktop, Documente, PST, fisiere locale ale aplicatiilor medicale), apoi inlocuire disc. Nu rula chkdsk /r sau defragmentare inainte de... | DISC-DEFECT | 2026-12-17T06:12 | Harddisk0
+--- LAB-02 ---
+ITAJUTOR | LAB-02 | SPITAL\lab.user | 0 | Nimic anormal in jurnale: nicio oprire, cadere sau eroare importanta in fereastra analizata | Verifica fizic: cablul de alimentare si de retea (led la placa), monitorul si cablul video, tastatura/mouse, imprimanta (hartie, toner, blocaj). Intreaba ... | NIMIC-ANORMAL | - | -
+--- LAB-04 ---
+ITAJUTOR | LAB-04 | - | 0 | EROARE ITAjutor: Cannot find path 'C:\Program Files\ITAjutor\Diagnostic\lib' because it does not exist. | Ruleaza din nou cu -Format Text | EROARE | - | -
+--- LAB-06 ---
+Error: device offline
+--- RECEPTIE-03 ---
+ITAJUTOR | RECEPTIE-03 | SPITAL\recep3 | 0 | Nimic anormal in jurnale: nicio oprire, cadere sau eroare importanta in fereastra analizata | Verifica fizic: cablul de alimentare si de retea (led la placa), monitorul si cablul video, tastatura/mouse, imprimanta (hartie, toner, blocaj). Intreaba ... | NIMIC-ANORMAL | - | -

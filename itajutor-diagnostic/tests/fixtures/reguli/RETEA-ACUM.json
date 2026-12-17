@@ -1,0 +1,75 @@
+{
+ "Regula": "RETEA-ACUM",
+ "Descriere": "Gateway/DNS nu raspund ACUM sau adresa APIPA",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "gateway-ul nu raspunde",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "GatewayRaspunde": false
+   },
+   "Cheie": "10.20.30.1"
+  },
+  {
+   "Nume": "DNS nu raspunde",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "DnsRaspunde": false
+   }
+  },
+  {
+   "Nume": "adresa APIPA",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "Ip": "169.254.12.7",
+    "IpApipa": true,
+    "Gateway": "",
+    "FaraGateway": true,
+    "GatewayRaspunde": null
+   }
+  },
+  {
+   "Nume": "cablu scos: fara IP si fara gateway",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "Ip": "",
+    "Gateway": "",
+    "Dns": [],
+    "FaraGateway": true,
+    "GatewayRaspunde": null,
+    "DnsRaspunde": null
+   }
+  },
+  {
+   "Nume": "totul raspunde",
+   "Asteptat": false,
+   "Evenimente": []
+  },
+  {
+   "Nume": "gateway netestat (null) nu inseamna cazut",
+   "Asteptat": false,
+   "Evenimente": [],
+   "Snapshot": {
+    "GatewayRaspunde": null,
+    "DnsRaspunde": null
+   }
+  }
+ ]
+}

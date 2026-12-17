@@ -1,0 +1,80 @@
+{
+ "Regula": "CRASH-DRIVER-IMPRIMANTA",
+ "Descriere": "Aplicatia cade intr-un modul din spool\\drivers (driver de imprimanta)",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "EXCEL cade in hpcui6.dll",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:24:40",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "hpcui6.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Windows\\System32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ],
+   "Cheie": "hpcui6.dll"
+  },
+  {
+   "Nume": "EXCEL cade in modul Office (nu driver)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:24:40",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

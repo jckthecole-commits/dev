@@ -1,0 +1,105 @@
+{
+ "Regula": "SERVICIU-CAZUT",
+ "Descriere": "Acelasi serviciu (nu spooler) cade de cel putin 2 ori",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "ATLASmed Agent cade de 2 ori",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:00:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7031,
+     "L": 2,
+     "Props": [
+      "ATLASmed Agent",
+      "1",
+      "60000",
+      "1",
+      "Restart the service"
+     ]
+    },
+    {
+     "T": "2026-12-17T10:30:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7034,
+     "L": 2,
+     "Props": [
+      "ATLASmed Agent",
+      "2"
+     ]
+    }
+   ],
+   "Cheie": "AtlasAgent"
+  },
+  {
+   "Nume": "o singura cadere",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:00:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7031,
+     "L": 2,
+     "Props": [
+      "ATLASmed Agent",
+      "1",
+      "60000",
+      "1",
+      "Restart the service"
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "Print Spooler de 2 ori (regulile de imprimare)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:00:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7031,
+     "L": 2,
+     "Props": [
+      "Print Spooler",
+      "1",
+      "60000",
+      "1",
+      "Restart the service"
+     ]
+    },
+    {
+     "T": "2026-12-17T10:30:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7031,
+     "L": 2,
+     "Props": [
+      "Print Spooler",
+      "2",
+      "60000",
+      "1",
+      "Restart the service"
+     ]
+    }
+   ]
+  }
+ ]
+}

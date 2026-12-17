@@ -1,0 +1,328 @@
+{
+ "Regula": "APLICATIE-INSTABILA",
+ "Descriere": "Aceeasi aplicatie (nu explorer, nu driver de imprimanta) cade/se blocheaza >= 3 ori",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "ATLASmed: 2 crash-uri + 1 blocare",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:10:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "c0000005",
+      "00000000004a2f10",
+      "0x2a10",
+      "0x01db5044b1c2d3e4",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "5b6c7d8e-9f0a-1b2c-3d4e-5f6a7b8c9d0e",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T09:45:00",
+     "Log": "Application",
+     "P": "Application Hang",
+     "Id": 1002,
+     "L": 2,
+     "Props": [
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "2a10",
+      "01db5044b1c2d3e4",
+      "4294967295",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "6c7d8e9f-0a1b-2c3d-4e5f-6a7b8c9d0e1f",
+      "",
+      "",
+      "Top level window is idle",
+      "0000"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:20:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "c0000005",
+      "00000000004a2f10",
+      "0x2a10",
+      "0x01db5044b1c2d3e4",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "5b6c7d8e-9f0a-1b2c-3d4e-5f6a7b8c9d0e",
+      "",
+      ""
+     ]
+    }
+   ],
+   "Cheie": "ATLASmed.exe"
+  },
+  {
+   "Nume": "aplicatii diferite: 2x ATLASmed + 1x EXCEL",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:10:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "c0000005",
+      "00000000004a2f10",
+      "0x2a10",
+      "0x01db5044b1c2d3e4",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "5b6c7d8e-9f0a-1b2c-3d4e-5f6a7b8c9d0e",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T11:20:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "ATLASmed.exe",
+      "5.2.1.0",
+      "65a1b2c3",
+      "c0000005",
+      "00000000004a2f10",
+      "0x2a10",
+      "0x01db5044b1c2d3e4",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "C:\\Program Files (x86)\\ATLASmed\\ATLASmed.exe",
+      "5b6c7d8e-9f0a-1b2c-3d4e-5f6a7b8c9d0e",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:00:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "explorer de 3 ori (regula EXPLORER)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:00:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "explorer.exe",
+      "10.0.19041.4597",
+      "c3b1e2f0",
+      "ntdll.dll",
+      "10.0.19041.4522",
+      "9d3b1f2a",
+      "c0000374",
+      "00000000000ff759",
+      "0x1b44",
+      "0x01db50440a2b3c4d",
+      "C:\\Windows\\explorer.exe",
+      "C:\\Windows\\SYSTEM32\\ntdll.dll",
+      "8e1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T09:00:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "explorer.exe",
+      "10.0.19041.4597",
+      "c3b1e2f0",
+      "ntdll.dll",
+      "10.0.19041.4522",
+      "9d3b1f2a",
+      "c0000374",
+      "00000000000ff759",
+      "0x1b44",
+      "0x01db50440a2b3c4d",
+      "C:\\Windows\\explorer.exe",
+      "C:\\Windows\\SYSTEM32\\ntdll.dll",
+      "8e1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:00:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "explorer.exe",
+      "10.0.19041.4597",
+      "c3b1e2f0",
+      "ntdll.dll",
+      "10.0.19041.4522",
+      "9d3b1f2a",
+      "c0000374",
+      "00000000000ff759",
+      "0x1b44",
+      "0x01db50440a2b3c4d",
+      "C:\\Windows\\explorer.exe",
+      "C:\\Windows\\SYSTEM32\\ntdll.dll",
+      "8e1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "EXCEL de 3 ori in driverul de imprimanta (alta regula)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:24:40",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "hpcui6.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Windows\\System32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:02:15",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "hpcui6.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Windows\\System32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:47:51",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "hpcui6.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Windows\\System32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

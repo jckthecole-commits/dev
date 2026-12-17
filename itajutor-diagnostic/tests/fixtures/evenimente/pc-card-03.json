@@ -1,0 +1,46 @@
+{
+  "Descriere": "CARD-03: PC-ul s-a stins brusc (fara shutdown); la pornire ceasul CMOS era in urma cu 12 minute, GPO a esuat pana la corectarea orei. Jurnalul Security nu poate fi citit (colector Cont indisponibil).",
+  "Pc": "CARD-03",
+  "Acum": "2026-12-17T12:00:00",
+  "Ore": 24,
+  "JurnaleInaccesibile": ["Security"],
+  "Snapshot": {
+    "UptimeOre": 0.8, "UptimeZile": 0.0, "RestartInAsteptare": false,
+    "CpuProcent": 9, "RamLiberProcent": 52, "ProcesTop": "ATLASmed (4% CPU, 390 MB)",
+    "TopProcese": ["ATLASmed 4% 390 MB", "MsMpEng 3% 200 MB", "explorer 1% 110 MB", "chrome 1% 340 MB", "svchost 0% 60 MB"],
+    "Utilizator": "SPITAL\\ion.vasile",
+    "DiscSistem": "C:", "DiscSistemLiberProcent": 61, "DiscSistemLiberGB": 145.2,
+    "Discuri": ["C: 61% liber (145.2 GB)"], "DiscFizicProbleme": [],
+    "Ip": "10.20.50.23", "IpApipa": false, "Gateway": "10.20.50.1", "Dns": ["10.20.0.10", "10.20.0.11"],
+    "GatewayRaspunde": true, "DnsRaspunde": true,
+    "UnitatiRetea": ["Z: \\\\srv-fs01\\cardio OK"], "UnitatiDeconectate": [],
+    "Spooler": "Running", "SpoolerRuleaza": true, "ImprimanteOffline": [], "CoziBlocate": [], "CoziBlocateText": [],
+    "ServiciiAutoOprite": [], "SursaOra": "DC01.spital.local", "DecalajOraSec": -0.4, "DecalajOraAbsSec": 0.4
+  },
+  "Colectori": {
+    "Cont": { "Stare": "indisponibil", "Eroare": "nicio sursa disponibila (Attempted to perform an unauthorized operation.)" }
+  },
+  "Evenimente": [
+    { "T": "2026-12-15T10:00:00", "Log": "System", "P": "Microsoft-Windows-Kernel-Power", "Id": 41, "L": 1,
+      "Props": [0, 0, 0, 0, 0, false, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+    { "T": "2026-12-16T16:20:03", "Log": "Microsoft-Windows-Kernel-PnP/Configuration", "P": "Microsoft-Windows-Kernel-PnP", "Id": 400, "L": 4,
+      "Props": ["HID\\VID_046D&PID_C077\\7&2a1b3c4d&0&0000", "input.inf", "{745a17a0-74d3-11d0-b6fe-00a0c90f57da}", "6/21/2006", "10.0.19041.1", "Microsoft", true, "HID_Raw_Inst.NT", "HID\\VID_046D&PID_C077", "", false, 0, "USB\\VID_046D&PID_C077\\5&1f2e3d4c&0&2"] },
+    { "T": "2026-12-17T11:02:38", "Log": "System", "P": "EventLog", "Id": 6005, "L": 4, "Props": [] },
+    { "T": "2026-12-17T11:02:38", "Log": "System", "P": "EventLog", "Id": 6008, "L": 2,
+      "Props": ["10:48:12", "17.12.2026", "", "", "1234", "", "", "E9070C00040011000A0030000C006B03E9070C00040011000A0030000C006B033C0000003C000000010000003C0000000000000000000000000000000000000000000000"] },
+    { "T": "2026-12-17T11:02:44", "Log": "System", "P": "Microsoft-Windows-Kernel-Power", "Id": 41, "L": 1,
+      "Props": [0, 0, 0, 0, 0, false, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "Msg": "The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly." },
+    { "T": "2026-12-17T11:02:50", "Log": "System", "P": "Microsoft-Windows-GroupPolicy", "Id": 1129, "L": 2,
+      "Props": [1, 6168, 0, 15032, 1222, "The network is not present or not started."] },
+    { "T": "2026-12-17T11:02:58", "Log": "System", "P": "Microsoft-Windows-GroupPolicy", "Id": 1129, "L": 2,
+      "Props": [1, 6168, 0, 15110, 1222, "The network is not present or not started."] },
+    { "T": "2026-12-17T11:03:02", "Log": "System", "P": "Microsoft-Windows-GroupPolicy", "Id": 1055, "L": 2,
+      "Props": [1, 5012, 0, 9030, 1355, "The specified domain either does not exist or could not be contacted."] },
+    { "T": "2026-12-17T11:15:05", "Log": "System", "P": "Microsoft-Windows-Kernel-General", "Id": 1, "L": 4,
+      "Props": ["2026-12-17T09:15:05.0123456Z", "2026-12-17T09:03:05.0098765Z", 2],
+      "Msg": "The system time has changed to 2026-12-17T09:15:05.012345600Z from 2026-12-17T09:03:05.009876500Z. Change Reason: System time synchronized with the hardware clock." },
+    { "T": "2026-12-17T11:16:20", "Log": "Security", "P": "Microsoft-Windows-Security-Auditing", "Id": 4624, "L": 0,
+      "Props": ["S-1-5-18", "CARD-03$", "SPITAL", "0x3e7", "S-1-5-21-1844237615-456325125-1203710372-2211", "ion.vasile", "SPITAL", "0x51aa20", 2, "User32 ", "Negotiate", "CARD-03", "{00000000-0000-0000-0000-000000000000}", "-", "-", 0, "0x2f4", "C:\\Windows\\System32\\svchost.exe", "127.0.0.1", "0", "%%1833", "-", "-", "-", "%%1843", "0x0", "%%1842"] }
+  ]
+}

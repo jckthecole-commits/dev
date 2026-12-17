@@ -1,0 +1,244 @@
+{
+ "Regula": "USB-SUSPECT",
+ "Descriere": "Dispozitiv USB nou configurat cu <5 min inainte de o oprire brusca (Kernel-Power 41)",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "stick USB conectat la 10:58, oprire brusca la 11:01",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:58:10",
+     "Log": "Microsoft-Windows-Kernel-PnP/Configuration",
+     "P": "Microsoft-Windows-Kernel-PnP",
+     "Id": 400,
+     "L": 4,
+     "Props": [
+      "USB\\VID_0781&PID_5567\\4C530001230722117390",
+      "usbstor.inf",
+      "{36fc9e60-c465-11cf-8056-444553540000}",
+      "6/21/2006",
+      "10.0.19041.4355",
+      "Microsoft",
+      true,
+      "Generic.Install.NT",
+      "USB\\VID_0781&PID_5567",
+      "",
+      false,
+      0,
+      "USB\\ROOT_HUB30\\4&2b1c3d4e&0&0"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:01:30",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "Cheie": "USB\\VID_0781&PID_5567"
+  },
+  {
+   "Nume": "USB conectat cu 20 min inainte (prea departe)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:40:00",
+     "Log": "Microsoft-Windows-Kernel-PnP/Configuration",
+     "P": "Microsoft-Windows-Kernel-PnP",
+     "Id": 400,
+     "L": 4,
+     "Props": [
+      "USB\\VID_0781&PID_5567\\4C530001230722117390",
+      "usbstor.inf",
+      "{36fc9e60-c465-11cf-8056-444553540000}",
+      "6/21/2006",
+      "10.0.19041.4355",
+      "Microsoft",
+      true,
+      "Generic.Install.NT",
+      "USB\\VID_0781&PID_5567",
+      "",
+      false,
+      0,
+      "USB\\ROOT_HUB30\\4&2b1c3d4e&0&0"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:01:30",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "dispozitiv PCI (nu USB) cu 2 min inainte",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:59:30",
+     "Log": "Microsoft-Windows-Kernel-PnP/Configuration",
+     "P": "Microsoft-Windows-Kernel-PnP",
+     "Id": 400,
+     "L": 4,
+     "Props": [
+      "PCI\\VEN_8086&DEV_15BC&SUBSYS_0A8D1028&REV_00\\3&11583659&0&FE",
+      "e1d68x64.inf",
+      "{36fc9e60-c465-11cf-8056-444553540000}",
+      "6/21/2006",
+      "10.0.19041.4355",
+      "Microsoft",
+      true,
+      "Generic.Install.NT",
+      "PCI\\VEN_8086&DEV_15BC&SUBSYS_0A8D1028&REV_00",
+      "",
+      false,
+      0,
+      "USB\\ROOT_HUB30\\4&2b1c3d4e&0&0"
+     ]
+    },
+    {
+     "T": "2026-12-17T11:01:30",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "USB conectat DUPA oprire",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:01:30",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "T": "2026-12-17T11:03:00",
+     "Log": "Microsoft-Windows-Kernel-PnP/Configuration",
+     "P": "Microsoft-Windows-Kernel-PnP",
+     "Id": 400,
+     "L": 4,
+     "Props": [
+      "USB\\VID_0781&PID_5567\\4C530001230722117390",
+      "usbstor.inf",
+      "{36fc9e60-c465-11cf-8056-444553540000}",
+      "6/21/2006",
+      "10.0.19041.4355",
+      "Microsoft",
+      true,
+      "Generic.Install.NT",
+      "USB\\VID_0781&PID_5567",
+      "",
+      false,
+      0,
+      "USB\\ROOT_HUB30\\4&2b1c3d4e&0&0"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "Regula": "IMPRIMANTA-OFFLINE",
+ "Descriere": "Imprimante offline ACUM",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "imprimanta de retea offline",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "ImprimanteOffline": [
+     "\\\\srv-print01\\HP-LAB-1"
+    ]
+   },
+   "Cheie": "\\\\srv-print01\\HP-LAB-1"
+  },
+  {
+   "Nume": "nicio imprimanta offline",
+   "Asteptat": false,
+   "Evenimente": []
+  }
+ ]
+}

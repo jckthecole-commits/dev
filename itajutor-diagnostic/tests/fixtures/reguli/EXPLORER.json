@@ -1,0 +1,104 @@
+{
+ "Regula": "EXPLORER",
+ "Descriere": "explorer.exe cade de cel putin 2 ori",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "explorer cade de 2 ori in ntdll.dll",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:10:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "explorer.exe",
+      "10.0.19041.4597",
+      "c3b1e2f0",
+      "ntdll.dll",
+      "10.0.19041.4522",
+      "9d3b1f2a",
+      "c0000374",
+      "00000000000ff759",
+      "0x1b44",
+      "0x01db50440a2b3c4d",
+      "C:\\Windows\\explorer.exe",
+      "C:\\Windows\\SYSTEM32\\ntdll.dll",
+      "8e1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:42:10",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "explorer.exe",
+      "10.0.19041.4597",
+      "c3b1e2f0",
+      "ntdll.dll",
+      "10.0.19041.4522",
+      "9d3b1f2a",
+      "c0000374",
+      "00000000000ff759",
+      "0x1b44",
+      "0x01db50440a2b3c4d",
+      "C:\\Windows\\explorer.exe",
+      "C:\\Windows\\SYSTEM32\\ntdll.dll",
+      "8e1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "",
+      ""
+     ]
+    }
+   ],
+   "Cheie": "ntdll.dll"
+  },
+  {
+   "Nume": "un singur crash explorer",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:10:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "explorer.exe",
+      "10.0.19041.4597",
+      "c3b1e2f0",
+      "ntdll.dll",
+      "10.0.19041.4522",
+      "9d3b1f2a",
+      "c0000374",
+      "00000000000ff759",
+      "0x1b44",
+      "0x01db50440a2b3c4d",
+      "C:\\Windows\\explorer.exe",
+      "C:\\Windows\\SYSTEM32\\ntdll.dll",
+      "8e1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "",
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

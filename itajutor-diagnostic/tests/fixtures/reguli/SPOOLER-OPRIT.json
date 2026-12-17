@@ -1,0 +1,42 @@
+{
+ "Regula": "SPOOLER-OPRIT",
+ "Descriere": "Serviciul Spooler nu ruleaza ACUM",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "Spooler oprit",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "Spooler": "Stopped",
+    "SpoolerRuleaza": false
+   }
+  },
+  {
+   "Nume": "Spooler pornit",
+   "Asteptat": false,
+   "Evenimente": []
+  },
+  {
+   "Nume": "stare Spooler necunoscuta",
+   "Asteptat": false,
+   "Evenimente": [],
+   "Snapshot": {
+    "Spooler": null,
+    "SpoolerRuleaza": null
+   }
+  }
+ ]
+}

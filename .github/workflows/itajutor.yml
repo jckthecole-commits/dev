@@ -1,0 +1,38 @@
+name: ITAjutor Diagnostic
+
+# Ruleaza doar cand se schimba itajutor-diagnostic: testele pe Windows PowerShell 5.1 real (tinta din productie).
+on:
+  push:
+    paths: ['itajutor-diagnostic/**', '.github/workflows/itajutor.yml']
+  pull_request:
+    paths: ['itajutor-diagnostic/**', '.github/workflows/itajutor.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: itajutor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-powershell-51:
+    name: Windows PowerShell 5.1 - Pester, PSScriptAnalyzer, README
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+        working-directory: itajutor-diagnostic
+    steps:
+      - uses: actions/checkout@v4
+      - name: Module de test (aceleasi versiuni ca in README)
+        run: |
+          Install-Module Pester -RequiredVersion 5.9.2 -Scope CurrentUser -SkipPublisherCheck -Force
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+      - name: Teste (tools\Test-All.ps1)
+        run: .\tools\Test-All.ps1 -RezultateXml "$env:RUNNER_TEMP\itajutor-pester.xml"
+      - name: Surse de evenimente pe un Windows real (informativ)
+        if: always()
+        continue-on-error: true
+        run: .\tools\Test-ItaProviders.ps1
+      - name: Diagnostic real pe runner (informativ)
+        if: always()
+        continue-on-error: true
+        run: .\Invoke-ItaDiagnostic.ps1 -Ore 24 -Detaliat -FaraSalvare

@@ -1,0 +1,31 @@
+{
+  "Descriere": "LAB-02: zi normala. Restart cerut de utilizator (1074 inainte), update de definitii Defender fara erori dupa el.",
+  "Pc": "LAB-02",
+  "Acum": "2026-12-17T12:00:00",
+  "Ore": 24,
+  "Snapshot": {
+    "UptimeOre": 4.5, "UptimeZile": 0.2, "RestartInAsteptare": false,
+    "CpuProcent": 7, "RamLiberProcent": 48, "ProcesTop": "chrome (3% CPU, 610 MB)",
+    "TopProcese": ["chrome 3% 610 MB", "LabLink 2% 280 MB", "MsMpEng 1% 190 MB", "explorer 1% 100 MB", "svchost 0% 55 MB"],
+    "Utilizator": "SPITAL\\lab.user",
+    "DiscSistem": "C:", "DiscSistemLiberProcent": 54, "DiscSistemLiberGB": 128.0,
+    "Discuri": ["C: 54% liber (128 GB)"], "DiscFizicProbleme": [],
+    "Ip": "10.20.40.12", "IpApipa": false, "Gateway": "10.20.40.1", "Dns": ["10.20.0.10", "10.20.0.11"],
+    "GatewayRaspunde": true, "DnsRaspunde": true,
+    "UnitatiRetea": ["L: \\\\srv-fs01\\laborator OK"], "UnitatiDeconectate": [],
+    "Spooler": "Running", "SpoolerRuleaza": true, "ImprimanteOffline": [], "CoziBlocate": [], "CoziBlocateText": [],
+    "ServiciiAutoOprite": [], "SursaOra": "DC01.spital.local", "DecalajOraSec": 0.1, "DecalajOraAbsSec": 0.1
+  },
+  "Evenimente": [
+    { "T": "2026-12-16T14:02:10", "Log": "System", "P": "Microsoft-Windows-WindowsUpdateClient", "Id": 19, "L": 4,
+      "Props": ["Actualizare de securitate pentru Microsoft Defender Antivirus - KB2267602 (Versiune 1.421.1234.0)", "{e0789628-ce08-4437-be74-2495b842f43b}", 200] },
+    { "T": "2026-12-17T07:29:30", "Log": "System", "P": "User32", "Id": 1074, "L": 4,
+      "Props": ["C:\\Windows\\System32\\RuntimeBroker.exe (LAB-02)", "LAB-02", "Other (Unplanned)", "0x0", "restart", "", "SPITAL\\lab.user"] },
+    { "T": "2026-12-17T07:29:41", "Log": "System", "P": "EventLog", "Id": 6006, "L": 4, "Props": [] },
+    { "T": "2026-12-17T07:30:22", "Log": "System", "P": "EventLog", "Id": 6005, "L": 4, "Props": [] },
+    { "T": "2026-12-17T07:31:02", "Log": "Security", "P": "Microsoft-Windows-Security-Auditing", "Id": 4624, "L": 0,
+      "Props": ["S-1-5-18", "LAB-02$", "SPITAL", "0x3e7", "S-1-5-21-1844237615-456325125-1203710372-3001", "lab.user", "SPITAL", "0x22c1a0", 2, "User32 ", "Negotiate", "LAB-02", "{00000000-0000-0000-0000-000000000000}", "-", "-", 0, "0x2f4", "C:\\Windows\\System32\\svchost.exe", "127.0.0.1", "0", "%%1833", "-", "-", "-", "%%1843", "0x0", "%%1842"] },
+    { "T": "2026-12-17T10:12:44", "Log": "Security", "P": "Microsoft-Windows-Security-Auditing", "Id": 4624, "L": 0,
+      "Props": ["S-1-5-18", "LAB-02$", "SPITAL", "0x3e7", "S-1-5-21-1844237615-456325125-1203710372-3001", "lab.user", "SPITAL", "0x2d0f11", 7, "User32 ", "Negotiate", "LAB-02", "{00000000-0000-0000-0000-000000000000}", "-", "-", 0, "0x2f4", "C:\\Windows\\System32\\svchost.exe", "127.0.0.1", "0", "%%1833", "-", "-", "-", "%%1843", "0x0", "%%1842"] }
+  ]
+}

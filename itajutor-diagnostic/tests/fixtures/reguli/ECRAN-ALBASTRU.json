@@ -1,0 +1,145 @@
+{
+ "Regula": "ECRAN-ALBASTRU",
+ "Descriere": "BugCheck 1001 (System) sau Kernel-Power 41 cu cod BugCheck",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "BugCheck 1001 0x9f",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:02:50",
+     "Log": "System",
+     "P": "Microsoft-Windows-WER-SystemErrorReporting",
+     "Id": 1001,
+     "L": 2,
+     "Props": [
+      "0x0000009f (0x0000000000000003, 0xffffd38d3c2f3060, 0xfffff8017e27f750, 0xffffd38d4ab5e010)",
+      "C:\\WINDOWS\\MEMORY.DMP",
+      "121726-10437-01"
+     ]
+    }
+   ],
+   "Cheie": "0x0000009f"
+  },
+  {
+   "Nume": "Kernel-Power 41 cu BugcheckCode 209 (0xD1)",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:02:44",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      209,
+      3,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "Cheie": "0x000000D1"
+  },
+  {
+   "Nume": "Kernel-Power 41 fara cod (pana de curent, alta regula)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:02:44",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-Power",
+     "Id": 41,
+     "L": 1,
+     "Props": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      false,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "WER 1001 de aplicatie (Application), nu de sistem",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:00:00",
+     "Log": "Application",
+     "P": "Windows Error Reporting",
+     "Id": 1001,
+     "L": 4,
+     "Props": [
+      "1844674407370955161",
+      "4",
+      "APPCRASH",
+      "Not available",
+      "0",
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

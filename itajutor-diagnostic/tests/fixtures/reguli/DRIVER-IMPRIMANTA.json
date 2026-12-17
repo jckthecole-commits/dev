@@ -1,0 +1,142 @@
+{
+ "Regula": "DRIVER-IMPRIMANTA",
+ "Descriere": "Spooler cazut (7031/7034) + erori PrintService",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "Print Spooler 7031 + PrintService 808/372",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:05:31",
+     "Log": "Microsoft-Windows-PrintService/Admin",
+     "P": "Microsoft-Windows-PrintService",
+     "Id": 808,
+     "L": 2,
+     "Props": [
+      "C:\\Windows\\system32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "0x45A"
+     ]
+    },
+    {
+     "T": "2026-12-17T09:05:33",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7031,
+     "L": 2,
+     "Props": [
+      "Print Spooler",
+      "1",
+      "60000",
+      "1",
+      "Restart the service"
+     ]
+    },
+    {
+     "T": "2026-12-17T09:18:10",
+     "Log": "Microsoft-Windows-PrintService/Admin",
+     "P": "Microsoft-Windows-PrintService",
+     "Id": 372,
+     "L": 2,
+     "Props": [
+      "Microsoft Word - Scrisoare medicala Popescu Ion.docx",
+      "ana.pop",
+      "HP LaserJet ATI-1",
+      "0x80070005"
+     ]
+    }
+   ],
+   "Cheie": "HP LaserJet ATI-1"
+  },
+  {
+   "Nume": "Windows in romana: 'Derulator imprimare' nemapat",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:05:33",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7034,
+     "L": 2,
+     "Props": [
+      "Derulator imprimare",
+      "1"
+     ]
+    },
+    {
+     "T": "2026-12-17T09:05:31",
+     "Log": "Microsoft-Windows-PrintService/Admin",
+     "P": "Microsoft-Windows-PrintService",
+     "Id": 808,
+     "L": 2,
+     "Props": [
+      "C:\\Windows\\system32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "0x45A"
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "doar spooler cazut, fara erori PrintService",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:05:33",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7031,
+     "L": 2,
+     "Props": [
+      "Print Spooler",
+      "1",
+      "60000",
+      "1",
+      "Restart the service"
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "doar erori PrintService, spooler stabil",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:05:31",
+     "Log": "Microsoft-Windows-PrintService/Admin",
+     "P": "Microsoft-Windows-PrintService",
+     "Id": 808,
+     "L": 2,
+     "Props": [
+      "C:\\Windows\\system32\\spool\\DRIVERS\\x64\\3\\hpcui6.dll",
+      "0x45A"
+     ]
+    },
+    {
+     "T": "2026-12-17T09:18:10",
+     "Log": "Microsoft-Windows-PrintService/Admin",
+     "P": "Microsoft-Windows-PrintService",
+     "Id": 372,
+     "L": 2,
+     "Props": [
+      "Microsoft Word - Scrisoare medicala Popescu Ion.docx",
+      "ana.pop",
+      "HP LaserJet ATI-1",
+      "0x80070005"
+     ]
+    }
+   ]
+  }
+ ]
+}

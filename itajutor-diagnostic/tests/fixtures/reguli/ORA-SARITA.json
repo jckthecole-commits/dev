@@ -1,0 +1,73 @@
+{
+ "Regula": "ORA-SARITA",
+ "Descriere": "Kernel-General 1 cu salt > 2 min sau decalaj ACUM > 120 s",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "ora sarita +12 min la pornire",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:15:05",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-General",
+     "Id": 1,
+     "L": 4,
+     "Props": [
+      "2026-12-17T09:15:05.5000000Z",
+      "2026-12-17T09:03:05.4990000Z",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "decalaj ACUM 340 s fata de DC",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "DecalajOraSec": -340.2,
+    "DecalajOraAbsSec": 340.2
+   }
+  },
+  {
+   "Nume": "sincronizare normala: salt 30 s",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T11:15:05",
+     "Log": "System",
+     "P": "Microsoft-Windows-Kernel-General",
+     "Id": 1,
+     "L": 4,
+     "Props": [
+      "2026-12-17T09:15:05.5000000Z",
+      "2026-12-17T09:14:35.5000000Z",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "decalaj ACUM 45 s",
+   "Asteptat": false,
+   "Evenimente": [],
+   "Snapshot": {
+    "DecalajOraSec": 45.0,
+    "DecalajOraAbsSec": 45.0
+   }
+  }
+ ]
+}

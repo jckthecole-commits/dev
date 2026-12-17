@@ -1,0 +1,325 @@
+{
+ "Regula": "RETEA-INSTABILA",
+ "Descriere": ">= 5 evenimente de retea (nu Tcpip) intr-o ora",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "Wi-Fi deconectat de 6 ori in 45 min",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:09:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:18:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:27:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:36:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:45:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "4 deconectari",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T10:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:15:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:30:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:45:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "6 deconectari in 6 ore",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T06:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T07:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T08:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T09:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T10:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T11:00:00",
+     "Log": "Microsoft-Windows-WLAN-AutoConfig/Operational",
+     "P": "Microsoft-Windows-WLAN-AutoConfig",
+     "Id": 8003,
+     "L": 4,
+     "Props": [
+      "{8b1f6a2c-3d4e-4f50-9a6b-7c8d9e0f1a2b}",
+      "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "Automatic connection with a profile",
+      "SPITAL-MED",
+      "SPITAL-MED",
+      "Infrastructure",
+      "The network is disconnected by the driver.",
+      "0x0",
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

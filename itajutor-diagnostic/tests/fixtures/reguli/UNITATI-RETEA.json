@@ -1,0 +1,35 @@
+{
+ "Regula": "UNITATI-RETEA",
+ "Descriere": "Unitati de retea mapate al caror server nu raspunde",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "Z: fara server",
+   "Asteptat": true,
+   "Evenimente": [],
+   "Snapshot": {
+    "UnitatiDeconectate": [
+     "Z: \\\\srv-fs01\\date"
+    ]
+   },
+   "Cheie": "Z: \\\\srv-fs01\\date"
+  },
+  {
+   "Nume": "toate unitatile OK",
+   "Asteptat": false,
+   "Evenimente": []
+  }
+ ]
+}

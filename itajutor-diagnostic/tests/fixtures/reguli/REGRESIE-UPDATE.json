@@ -1,0 +1,280 @@
+{
+ "Regula": "REGRESIE-UPDATE",
+ "Descriere": "Instalare (WU 19, MSI 11707, driver, serviciu nou) urmata in 60 min de erori NOI (nevazute inainte)",
+ "Pc": "ATI-07",
+ "Acum": "2026-12-17T12:00:00",
+ "Ore": 24,
+ "Context": {
+  "ServiceMap": {
+   "Print Spooler": "Spooler",
+   "ATLASmed Agent": "AtlasAgent"
+  },
+  "Imprimante": [
+   "HP LaserJet ATI-1",
+   "Microsoft Print to PDF"
+  ]
+ },
+ "Cazuri": [
+  {
+   "Nume": "KB5050000 la 08:40, crash nou EXCEL la 08:55",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:40:00",
+     "Log": "System",
+     "P": "Microsoft-Windows-WindowsUpdateClient",
+     "Id": 19,
+     "L": 4,
+     "Props": [
+      "2026-12 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5050000)",
+      "{1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d}",
+      1
+     ]
+    },
+    {
+     "T": "2026-12-17T08:55:12",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ],
+   "Cheie": "KB5050000"
+  },
+  {
+   "Nume": "MSI Adobe la 09:00, serviciu cazut la 09:30",
+   "Asteptat": true,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T09:00:00",
+     "Log": "Application",
+     "P": "MsiInstaller",
+     "Id": 11707,
+     "L": 4,
+     "Props": [
+      "Product: Adobe Acrobat Reader -- Installation completed successfully.",
+      "(NULL)",
+      "(NULL)",
+      "(NULL)",
+      "(NULL)",
+      "(NULL)",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T09:30:00",
+     "Log": "System",
+     "P": "Service Control Manager",
+     "Id": 7034,
+     "L": 2,
+     "Props": [
+      "ATLASmed Agent",
+      "1"
+     ]
+    }
+   ],
+   "Cheie": "Adobe Acrobat Reader"
+  },
+  {
+   "Nume": "eroarea exista si INAINTE de instalare (nu e noua)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T07:00:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T08:40:00",
+     "Log": "System",
+     "P": "Microsoft-Windows-WindowsUpdateClient",
+     "Id": 19,
+     "L": 4,
+     "Props": [
+      "2026-12 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5050000)",
+      "{1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d}",
+      1
+     ]
+    },
+    {
+     "T": "2026-12-17T08:55:12",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "eroare la 90 min dupa instalare (prea tarziu)",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:40:00",
+     "Log": "System",
+     "P": "Microsoft-Windows-WindowsUpdateClient",
+     "Id": 19,
+     "L": 4,
+     "Props": [
+      "2026-12 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5050000)",
+      "{1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d}",
+      1
+     ]
+    },
+    {
+     "T": "2026-12-17T10:10:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "erori doar inainte de instalare",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:10:00",
+     "Log": "Application",
+     "P": "Application Error",
+     "Id": 1000,
+     "L": 2,
+     "Props": [
+      "EXCEL.EXE",
+      "16.0.17928.20156",
+      "66f2a1b3",
+      "mso20win32client.dll",
+      "16.0.17928.20114",
+      "66f29c21",
+      "c0000005",
+      "00000000002b1c3e",
+      "0x1a2c",
+      "0x01db5043a2b1c3d4",
+      "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+      "C:\\Program Files\\Common Files\\Microsoft Shared\\Office16\\mso20win32client.dll",
+      "3f6c2a1e-8b7d-4c5e-9a10-2b3c4d5e6f70",
+      "",
+      ""
+     ]
+    },
+    {
+     "T": "2026-12-17T08:40:00",
+     "Log": "System",
+     "P": "Microsoft-Windows-WindowsUpdateClient",
+     "Id": 19,
+     "L": 4,
+     "Props": [
+      "2026-12 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5050000)",
+      "{1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d}",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "Nume": "instalare fara erori dupa",
+   "Asteptat": false,
+   "Evenimente": [
+    {
+     "T": "2026-12-17T08:40:00",
+     "Log": "System",
+     "P": "Microsoft-Windows-WindowsUpdateClient",
+     "Id": 19,
+     "L": 4,
+     "Props": [
+      "2026-12 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5050000)",
+      "{1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d}",
+      1
+     ]
+    },
+    {
+     "T": "2026-12-17T08:50:00",
+     "Log": "System",
+     "P": "User32",
+     "Id": 1074,
+     "L": 4,
+     "Props": [
+      "C:\\Windows\\System32\\RuntimeBroker.exe (ATI-07)",
+      "ATI-07",
+      "Other (Planned)",
+      "0x80000000",
+      "restart",
+      "",
+      "SPITAL\\ana.pop"
+     ]
+    }
+   ]
+  }
+ ]
+}
