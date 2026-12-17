@@ -18,7 +18,9 @@
     "ServiciiAutoOprite": [], "SursaOra": "DC01.spital.local", "DecalajOraSec": -0.4, "DecalajOraAbsSec": 0.4
   },
   "Colectori": {
-    "Cont": { "Stare": "indisponibil", "Eroare": "nicio sursa disponibila (Attempted to perform an unauthorized operation.)" }
+    "Cont": { "Stare": "indisponibil", "Ms": 40, "Eroare": "nicio sursa disponibila (Attempted to perform an unauthorized operation.)" },
+    "Retea": { "Ms": 2150 }, "Ora": { "Ms": 1830 }, "Imprimare": { "Ms": 920 }, "Sistem": { "Ms": 1240 }, "Restart": { "Ms": 310 },
+    "Aplicatii": { "Ms": 280 }, "Servicii": { "Ms": 450 }, "Disc": { "Ms": 380 }, "Instalari": { "Ms": 260 }, "Dispozitive": { "Ms": 190 }, "GPO": { "Ms": 230 }
   },
   "Evenimente": [
     { "T": "2026-12-15T10:00:00", "Log": "System", "P": "Microsoft-Windows-Kernel-Power", "Id": 41, "L": 1,

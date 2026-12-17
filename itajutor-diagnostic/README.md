@@ -191,7 +191,8 @@ ITAjutor Diagnostic 1.0.0 | PC CARD-03 | user SPITAL\ion.vasile | 2026-12-17 12:
  11:03       EROR GPO         GroupPolicy 1055: GPO: numele calculatorului nu a putut fi rezolvat (DNS/domeniu)
  11:15       AVRT Ora         Kernel-General 1: Ora sistemului s-a schimbat cu +12.0 min
 COLECTORI: 11/12 ok | indisponibil: Cont | Cont: nicio sursa disponibila (Attempted to perform an unauthorized operation.)
-TIMPI (ms): Cont 0, Retea 0, Ora 0, Imprimare 0, Sistem 0, Restart 0, Aplicatii 0, Servicii 0, Disc 0, Instalari 0, Dispozitive 0, GPO 0 | total 350
+TIMPI (ms): Cont 40, Retea 2150, Ora 1830, Imprimare 920, Sistem 1240, Restart 310, Aplicatii 280, Servicii 450, Disc 380, Instalari 260, Dispozitive
+            190, GPO 230 | total 2500
 ```
 <!-- /EXEMPLU -->
 
