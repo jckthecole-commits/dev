@@ -58,6 +58,11 @@ function Invoke-ItaColector {
     }
     else {
         $iss = [System.Management.Automation.Runspaces.InitialSessionState]::CreateDefault2()
+        # Modulele colectorilor se importa explicit la deschiderea fiecarui runspace. Incarcarea automata a aceluiasi modul
+        # din mai multe runspace-uri in paralel esueaza uneori in 5.1 ("command was found in the module ... could not be
+        # loaded"), observat pe un Windows real: colectorul iesea "partial" fara motiv.
+        $module = @(Get-Module -ListAvailable -Name 'Microsoft.PowerShell.Management', 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Diagnostics', 'CimCmdlets', 'DnsClient' | Select-Object -ExpandProperty Name -Unique)
+        if ($module.Count) { $iss.ImportPSModule([string[]]$module) }
         foreach ($fn in @(Get-ChildItem -Path Function: | Where-Object { $_.Name -like '*-Ita*' })) {
             $iss.Commands.Add((New-Object System.Management.Automation.Runspaces.SessionStateFunctionEntry -ArgumentList $fn.Name, $fn.Definition))
         }

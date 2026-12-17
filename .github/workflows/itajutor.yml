@@ -35,4 +35,7 @@ jobs:
       - name: Diagnostic real pe runner (informativ)
         if: always()
         continue-on-error: true
-        run: .\Invoke-ItaDiagnostic.ps1 -Ore 24 -Detaliat -FaraSalvare
+        run: |
+          .\Invoke-ItaDiagnostic.ps1 -Ore 24 -Detaliat -FaraSalvare
+          # Inca 2 rulari, doar linia COLECTORI: o cursa intre runspace-uri apare numai uneori.
+          foreach ($i in 2, 3) { .\Invoke-ItaDiagnostic.ps1 -Ore 24 -FaraSalvare | Where-Object { $_ -like 'COLECTORI:*' } }
