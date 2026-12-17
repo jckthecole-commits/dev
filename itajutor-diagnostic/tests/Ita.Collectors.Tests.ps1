@@ -196,6 +196,9 @@ Describe 'Colector care esueaza: o linie "indisponibil", nu un script cazut' {
         $rez[0].Stare | Should -BeExactly 'partial'
         $rez[0].Avertismente -join ' ' | Should -Match 'spatiu disc: RPC server unavailable'
         $rez[0].Numar | Should -Be 2
+        # Subsolul spune si DE CE e partial (nu doar "partial: Disc").
+        $rap = ConvertTo-ItaRaport -Evenimente @($rez[0].Evenimente) -Acum $rez[0].Acum -Reguli $script:reguli -De ([datetime]'2026-12-16T12:00:00') -Pana ([datetime]'2026-12-17T12:00:00') -Colectori $rez -Pc 'ATI-07' -DurataMs 1
+        ((Format-ItaText -Raport $rap) -join "`n") | Should -Match 'COLECTORI: 0/1 ok \| partial: Disc \| Disc: spatiu disc: RPC server unavailable'
     }
 }
 

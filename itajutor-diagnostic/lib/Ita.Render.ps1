@@ -91,8 +91,13 @@ function Format-ItaText {
     $col = @($Raport.Colectori)
     $textCol = '{0}/{1} ok' -f @($col | Where-Object { $_.Stare -eq 'ok' }).Count, $col.Count
     foreach ($g in @($col | Where-Object { $_.Stare -ne 'ok' } | Group-Object Stare)) { $textCol += ' | {0}: {1}' -f $g.Name, (@($g.Group | ForEach-Object { $_.Nume }) -join ', ') }
-    $prima = @($col | Where-Object { $_.Stare -ne 'ok' -and $_.Eroare }) | Select-Object -First 1
-    if ($prima) { $textCol += ' | {0}: {1}' -f $prima.Nume, $prima.Eroare }
+    # Motivul primului colector cu probleme: eroarea (indisponibil/oprit) sau primul avertisment (partial).
+    $prima = @($col | Where-Object { $_.Stare -ne 'ok' -and ($_.Eroare -or @($_.Avertismente).Count) }) | Select-Object -First 1
+    if ($prima) {
+        $motiv = $prima.Eroare
+        if (-not $motiv) { $motiv = @($prima.Avertismente)[0] }
+        $textCol += ' | {0}: {1}' -f $prima.Nume, $motiv
+    }
     $subsol = @(Split-ItaRand -Text $textCol -Prefix 'COLECTORI: ' -Latime $Latime -MaxRanduri 2)
     if ($Detaliat) {
         $timpi = @($col | ForEach-Object { '{0} {1}' -f $_.Nume, $_.Ms }) -join ', '

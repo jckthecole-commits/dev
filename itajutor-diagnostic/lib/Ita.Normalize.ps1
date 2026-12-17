@@ -185,18 +185,22 @@ function ConvertFrom-ItaRecord {
             }
         }
         elseif ($prov -eq 'Microsoft-Windows-WLAN-AutoConfig') {
-            # NEVERIFICAT: indexul SSID (4) in 8003.
+            # 8003, sablon confirmat pe Windows: 0 InterfaceGuid, 1 InterfaceDescription, 4 SSID, 6 Reason.
             $cat = 'Retea'; $sev = 'Warn'
             $f.Ssid = [string]$p[4]
             $sum = "Wi-Fi deconectat ($($f.Ssid))"
         }
         elseif ($prov -eq 'Microsoft-Windows-NDIS') {
+            # 10400: 0 IfGuid, 1 IfIndex, 2 IfLuid, 3 AdapterName, 4 ResetReason, 5 ResetCount
             $cat = 'Retea'; $sev = 'Warn'
-            $sum = 'Placa de retea s-a resetat (driverul sau hardware-ul nu a raspuns)'
+            $f.Placa = [string]$p[3]
+            $sum = "Placa de retea $($f.Placa) s-a resetat (driverul sau hardware-ul nu a raspuns)"
         }
         elseif ($prov -eq 'Microsoft-Windows-NetworkProfile') {
+            # 10001 (retea deconectata): 0 Name, 1 Description, 2 Guid, 3 Type, 4 State, 5 Category
             $cat = 'Retea'; $sev = 'Warn'
-            $sum = 'Conexiunea de retea s-a pierdut'
+            $f.ReteaNume = [string]$p[0]
+            $sum = "Conexiunea de retea $($f.ReteaNume) s-a pierdut"
         }
         elseif ($prov -eq 'disk') {
             $cat = 'Disc'
@@ -241,13 +245,15 @@ function ConvertFrom-ItaRecord {
             else { $sev = 'Info'; $sum = "Update instalat: $titlu" }
         }
         elseif ($prov -eq 'Microsoft-Windows-UserPnp') {
-            # NEVERIFICAT: ordinea Properties in 20001; extragem .inf si ID-ul dispozitivului cu regex.
+            # 20001: 0 DriverName (calea .inf), 1 DriverVersion, 2 DriverProvider, 3 DeviceInstanceID, 8 InstallStatus, 9 DriverDescription
             $cat = 'Instalari'; $sev = 'Info'
-            $f.Driver = ''; $f.Dispozitiv = ''
-            if ($tot -match '(?i)([\w\-]+\.inf)') { $f.Driver = $matches[1] }
-            if ($tot -match '(?i)\b((?:USB|USBSTOR|USBPRINT|PCI|HID|SWD|ROOT|BTHENUM|HDAUDIO|ACPI|DISPLAY|SCSI|STORAGE|WSDPRINT)\\[^\s|]+)') { $f.Dispozitiv = Get-ItaDispozitivScurt $matches[1] }
+            $f.Driver = [string]$p[0]
+            if ($f.Driver -match '(?i)([\w\-]+\.inf)') { $f.Driver = $matches[1] }
+            $f.Dispozitiv = Get-ItaDispozitivScurt ([string]$p[3])
             $f.Ce = $f.Driver
-            $sum = "Driver instalat: $($f.Driver) pentru $($f.Dispozitiv)"
+            if ([string]$p[9]) { $f.Ce = '{0} ({1})' -f $p[9], $f.Driver }
+            $sum = "Driver instalat: $($f.Ce) pentru $($f.Dispozitiv)"
+            if ((ConvertTo-ItaNumar $p[8]) -ne 0) { $sev = 'Warn'; $sum = "Instalare de driver esuata ($(Format-ItaHex $p[8])): $($f.Ce) pentru $($f.Dispozitiv)" }
         }
         elseif ($prov -eq 'Microsoft-Windows-Kernel-PnP') {
             # 400/410: 0 DeviceInstanceId, 1 DriverName (.inf)

@@ -146,7 +146,7 @@ function ConvertTo-ItaRaport {
     $prima = $cauze[0]
     $utilizator = [string]$Acum.Utilizator
     if (-not $utilizator) { $utilizator = '-' }
-    $ore = [math]::Round(($Pana - $De).TotalHours)
+    $ore = [int][math]::Round(($Pana - $De).TotalHours)
     [pscustomobject]@{
         Instrument = 'ITAjutor Diagnostic'
         Versiune   = Get-ItaVersiune

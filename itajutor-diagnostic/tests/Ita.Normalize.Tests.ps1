@@ -79,6 +79,27 @@ Describe 'ConvertFrom-ItaRecord' {
         $e.Raw | Should -Match '<fisier \.pdf>'
         $e.Campuri.Mac | Should -BeExactly '00-1A-2B-3C-4D-5E'
     }
+    It 'UserPnp 20001 (sablonul real: 0 DriverName, 3 DeviceInstanceID, 8 InstallStatus, 9 DriverDescription)' {
+        $p = @('C:\Windows\System32\DriverStore\FileRepository\hpcu250u.inf_amd64_4b6d0e4c2b4b3e12\hpcu250u.inf', '61.250.1.24923', 'HP', 'SWD\PRINTENUM\{4A5B6C7D-8E9F-4A0B-9C1D-2E3F4A5B6C7D}', 'Printer', 'False', 'True', 'True', '0x0', 'HP Universal Printing PCL 6')
+        $e = ConvertFrom-TestEv -P 'Microsoft-Windows-UserPnp' -Id 20001 -Props $p
+        $e.Category | Should -BeExactly 'Instalari'
+        $e.Campuri.Driver | Should -BeExactly 'hpcu250u.inf'
+        $e.Campuri.Ce | Should -BeExactly 'HP Universal Printing PCL 6 (hpcu250u.inf)'
+        $e.Campuri.Dispozitiv | Should -BeLike 'SWD\PRINTENUM*'
+        $e.Severity | Should -BeExactly 'Info'
+        $p[8] = '0xE0000247'
+        $e = ConvertFrom-TestEv -P 'Microsoft-Windows-UserPnp' -Id 20001 -Props $p
+        $e.Severity | Should -BeExactly 'Warn'
+        $e.Summary | Should -Match 'esuata \(0xE0000247\)'
+    }
+    It 'NDIS 10400 si NetworkProfile 10001 (sabloane reale): numele placii si al retelei' {
+        $e = ConvertFrom-TestEv -P 'Microsoft-Windows-NDIS' -Id 10400 -L 3 -Props @('{5d2c1a3b-0e4f-4a6b-8c7d-9e0f1a2b3c4d}', 12, 1688849860263936, 'Intel(R) Ethernet Connection (7) I219-LM', 'The network interface has been reset because the hardware has stopped responding to the driver', 1)
+        $e.Campuri.Placa | Should -BeExactly 'Intel(R) Ethernet Connection (7) I219-LM'
+        $e.Summary | Should -Match 'I219-LM s-a resetat'
+        $e = ConvertFrom-TestEv -Log 'Microsoft-Windows-NetworkProfile/Operational' -P 'Microsoft-Windows-NetworkProfile' -Id 10001 -L 4 -Props @('spital.local', 'spital.local', '{7e8f9a0b-1c2d-4e3f-8a4b-5c6d7e8f9a0b}', 1, 0, 2)
+        $e.Campuri.ReteaNume | Should -BeExactly 'spital.local'
+        $e.Category | Should -BeExactly 'Retea'
+    }
     It 'SCM: eroarea unui serviciu din ServiciiIgnorate (updater) devine Warn; restul raman Error' {
         $ctx = @{ ServiceMap = @{ 'Microsoft Edge Update Service (edgeupdate)' = 'edgeupdate'; 'ATLASmed Agent' = 'AtlasAgent' }; ServiciiIgnorate = @('gupdate', 'edgeupdate', 'GoogleUpdater*') }
         $e = ConvertFrom-TestEv -P 'Service Control Manager' -Id 7000 -L 2 -Props @('Microsoft Edge Update Service (edgeupdate)', '%%1053') -Context $ctx

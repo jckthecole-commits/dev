@@ -2,8 +2,9 @@
 # si buget de timp impus de Invoke-ItaColector. Un colector intoarce: [pscustomobject]@{ Evenimente; Acum }.
 
 function Get-ItaSursa {
-    # Sursele de evenimente. Verificat = $false => NEVERIFICAT (ID/provider/indexuri dupa documentatie,
-    # neconfirmate pe un PC real). tools\Test-ItaProviders.ps1 le verifica pe Windows din manifestele providerilor.
+    # Sursele de evenimente. Verificat = $true: provider, ID si ordinea Properties confirmate pe un Windows real (jobul CI
+    # ruleaza tools\Test-ItaProviders.ps1 -Sabloane) sau, la providerii clasici fara manifest, ID-uri documentate de Microsoft.
+    # Verificat = $false => NEVERIFICAT (provider sau ID-uri variabile, neconfirmate).
     [CmdletBinding()]
     param([string]$Categorie)
     $s = @(
@@ -23,17 +24,16 @@ function Get-ItaSursa {
         # NEVERIFICAT: ID-urile Dhcp-Client difera intre versiuni; colectam erorile/avertismentele dupa nivel.
         @{ Cat = 'Retea'; Log = 'System'; Provider = 'Microsoft-Windows-Dhcp-Client'; Nivel = @(1, 2, 3); Verificat = $false }  # NEVERIFICAT
         @{ Cat = 'Retea'; Log = 'Microsoft-Windows-WLAN-AutoConfig/Operational'; Provider = 'Microsoft-Windows-WLAN-AutoConfig'; Id = @(8003); Verificat = $true }
-        # NEVERIFICAT: "link down" generic. Driverele placilor (e1dexpress 27 etc.) au ID-uri proprii, neacoperite.
-        @{ Cat = 'Retea'; Log = 'System'; Provider = 'Microsoft-Windows-NDIS'; Id = @(10400); Verificat = $false }  # NEVERIFICAT
-        @{ Cat = 'Retea'; Log = 'Microsoft-Windows-NetworkProfile/Operational'; Provider = 'Microsoft-Windows-NetworkProfile'; Id = @(10001); Verificat = $false }  # NEVERIFICAT
+        # NDIS 10400 = placa de retea se reseteaza. Driverele placilor (e1dexpress 27 etc.) au ID-uri proprii de "link down", neacoperite.
+        @{ Cat = 'Retea'; Log = 'System'; Provider = 'Microsoft-Windows-NDIS'; Id = @(10400); Verificat = $true }
+        @{ Cat = 'Retea'; Log = 'Microsoft-Windows-NetworkProfile/Operational'; Provider = 'Microsoft-Windows-NetworkProfile'; Id = @(10001); Verificat = $true }
         @{ Cat = 'Disc'; Log = 'System'; Provider = 'disk'; Id = @(7, 51, 153); Verificat = $true }
         # NEVERIFICAT: 129 e scris de driverul miniport (storahci, stornvme, iaStor...); excludem Microsoft-Windows-* (ex. Time-Service 129).
         @{ Cat = 'Disc'; Log = 'System'; Id = @(129); FaraProvider = @('Microsoft-Windows-*'); Verificat = $false }  # NEVERIFICAT
         @{ Cat = 'Disc'; Log = 'System'; Id = @(55, 98); Nivel = @(1, 2, 3); DoarProvider = @('*Ntfs*'); Verificat = $true }
         @{ Cat = 'Instalari'; Log = 'Application'; Provider = 'MsiInstaller'; Id = @(11707, 11724); Verificat = $true }
         @{ Cat = 'Instalari'; Log = 'System'; Provider = 'Microsoft-Windows-WindowsUpdateClient'; Id = @(19, 20); Verificat = $true }
-        # NEVERIFICAT: ordinea Properties in UserPnp 20001 (extragem .inf si ID dispozitiv cu regex).
-        @{ Cat = 'Instalari'; Log = 'System'; Provider = 'Microsoft-Windows-UserPnp'; Id = @(20001); Verificat = $false }  # NEVERIFICAT
+        @{ Cat = 'Instalari'; Log = 'System'; Provider = 'Microsoft-Windows-UserPnp'; Id = @(20001); Verificat = $true }
         @{ Cat = 'Instalari'; Log = 'System'; Provider = 'Service Control Manager'; Id = @(7045); Verificat = $true }
         @{ Cat = 'Dispozitive'; Log = 'Microsoft-Windows-Kernel-PnP/Configuration'; Provider = 'Microsoft-Windows-Kernel-PnP'; Id = @(400, 410); Verificat = $true }
         @{ Cat = 'Cont'; Log = 'Security'; Provider = 'Microsoft-Windows-Security-Auditing'; Id = @(4624); LogonType = @(2, 7, 10); Verificat = $true }
@@ -441,12 +441,12 @@ function Get-ItaColectorLista {
     @(
         @{ Nume = 'Cont'; Functie = 'Get-ItaColCont'; BugetSec = 12 }
         @{ Nume = 'Retea'; Functie = 'Get-ItaColRetea'; BugetSec = 12 }
+        @{ Nume = 'Servicii'; Functie = 'Get-ItaColServicii'; BugetSec = 12 }
         @{ Nume = 'Ora'; Functie = 'Get-ItaColOra'; BugetSec = 10 }
         @{ Nume = 'Imprimare'; Functie = 'Get-ItaColImprimare'; BugetSec = 10 }
         @{ Nume = 'Sistem'; Functie = 'Get-ItaColSistem'; BugetSec = 8 }
         @{ Nume = 'Restart'; Functie = 'Get-ItaColRestart'; BugetSec = 8 }
         @{ Nume = 'Aplicatii'; Functie = 'Get-ItaColAplicatii'; BugetSec = 8 }
-        @{ Nume = 'Servicii'; Functie = 'Get-ItaColServicii'; BugetSec = 8 }
         @{ Nume = 'Disc'; Functie = 'Get-ItaColDisc'; BugetSec = 8 }
         @{ Nume = 'Instalari'; Functie = 'Get-ItaColInstalari'; BugetSec = 8 }
         @{ Nume = 'Dispozitive'; Functie = 'Get-ItaColDispozitive'; BugetSec = 8 }

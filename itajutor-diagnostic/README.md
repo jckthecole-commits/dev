@@ -191,7 +191,7 @@ ITAjutor Diagnostic 1.0.0 | PC CARD-03 | user SPITAL\ion.vasile | 2026-12-17 12:
  11:03       EROR GPO         GroupPolicy 1055: GPO: numele calculatorului nu a putut fi rezolvat (DNS/domeniu)
  11:15       AVRT Ora         Kernel-General 1: Ora sistemului s-a schimbat cu +12.0 min
 COLECTORI: 11/12 ok | indisponibil: Cont | Cont: nicio sursa disponibila (Attempted to perform an unauthorized operation.)
-TIMPI (ms): Cont 40, Retea 2150, Ora 1830, Imprimare 920, Sistem 1240, Restart 310, Aplicatii 280, Servicii 450, Disc 380, Instalari 260, Dispozitive
+TIMPI (ms): Cont 40, Retea 2150, Servicii 450, Ora 1830, Imprimare 920, Sistem 1240, Restart 310, Aplicatii 280, Disc 380, Instalari 260, Dispozitive
             190, GPO 230 | total 2500
 ```
 <!-- /EXEMPLU -->
@@ -244,7 +244,7 @@ ITAJUTOR | LAB-02 | SPITAL\lab.user | 0 | Nimic anormal in jurnale: nicio oprire
   "Pc": "ATI-07",
   "Utilizator": "SPITAL\\ana.pop",
   "Generat": "2026-12-17T12:00:00",
-  "Ore": 24.0,
+  "Ore": 24,
   "De": "2026-12-16T12:00:00",
   "Pana": "2026-12-17T12:00:00",
   "Scor": 88,
@@ -430,7 +430,7 @@ Fiecare cauza are un scor 0-100; se afiseaza primele 3, cu dovezile (evenimente 
 | Aplicatii care cad in driverul de imprimanta | Application Error 1000 cu modul din `\spool\drivers\` | CRASH-DRIVER-IMPRIMANTA (78) | Fix-Imprimanta, alt driver |
 | Cont blocat | rafala >= 5 x 4625 in 30 min + blocare (4740 sau 4625 cu 0xC0000234) | CONT-BLOCAT (80) | deblocare AD, sursa parolei vechi |
 | Ora sarita | Kernel-General 1 cu salt > 2 min sau decalaj `w32tm` > 120 s | ORA-SARITA (75) | `w32tm /resync`, baterie CMOS |
-| Retea cazuta ACUM | gateway/DNS nu raspund, adresa APIPA, fara gateway | RETEA-ACUM (75) | Fix-Retea, cablu/Wi-Fi |
+| Retea cazuta ACUM | serverul DNS nu raspunde; gateway fara raspuns la ping cand nici DNS-ul nu confirma reteaua; adresa APIPA; fara gateway | RETEA-ACUM (75) | Fix-Retea, cablu/Wi-Fi |
 | Explorer cade | 1000/1002 `explorer.exe` de cel putin 2 ori | EXPLORER (72) | Fix-Explorer |
 | Spooler oprit acum | starea serviciului Spooler | SPOOLER-OPRIT (70) | Fix-Imprimanta |
 | Aplicatie instabila | aceeasi aplicatie 1000/1002 de cel putin 3 ori | APLICATIE-INSTABILA (70) | furnizorul aplicatiei |
@@ -459,8 +459,15 @@ Fiecare cauza are un scor 0-100; se afiseaza primele 3, cu dovezile (evenimente 
 | Imprimantele si unitatile mapate doar in sesiunea utilizatorului (conexiuni per utilizator) | SYSTEM vede imprimantele locale/ale masinii si unitatile persistente din registru, nu starea din sesiunea utilizatorului |
 | Evenimente mai vechi decat jurnalul (jurnal mic, suprascris) sau decat fereastra `-Ore` | mareste `-Ore`; marimea jurnalelor se configureaza prin GPO |
 | Esecuri de logon daca politica de audit nu le inregistreaza | auditul "Logon" (succes/esec) trebuie activ prin GPO |
-| Placile de retea cu ID-uri proprii de "link down" (driverul producatorului) | doar NDIS 10400 generic (NEVERIFICAT) |
+| Placile de retea cu ID-uri proprii de "link down" (driverul producatorului) | doar NDIS 10400 (resetarea placii) si NetworkProfile 10001 (retea pierduta) |
 | Opririle normale (cu 1074: utilizator, update) | apar in CRONOLOGIE, dar nu sunt "cauza" |
+
+Zgomot ignorat intentionat (observat la rularea pe un Windows real):
+
+- erorile de pornire/oprire ale serviciilor din `ServiciiIgnorate` (`rules\ItaReguli.psd1`: updatere, pornire la cerere)
+  sunt avertismente, nu erori: nu pot declansa singure REGRESIE-UPDATE sau FARA-TIPAR;
+- autentificarile conturilor virtuale `DWM-n` / `UMFD-n` (SID `S-1-5-90-*` / `S-1-5-96-*`), scrise la fiecare pornire;
+- un gateway care nu raspunde la ping cand serverul DNS raspunde (ping blocat de firewall).
 
 ## Surse de evenimente si marcajul NEVERIFICAT
 
@@ -478,26 +485,32 @@ Toate sursele sunt intr-un singur tabel, `Get-ItaSursa` din `lib\Ita.Collectors.
 | Imprimare | Microsoft-Windows-PrintService/Admin | (toti) | nivel Critical/Error/Warning | verificat |
 | Retea | System | Tcpip | 4199 | verificat |
 | Retea | System | Microsoft-Windows-Dhcp-Client | nivel Critical/Error/Warning | **NEVERIFICAT** |
-| Retea | Microsoft-Windows-WLAN-AutoConfig/Operational | Microsoft-Windows-WLAN-AutoConfig | 8003 | verificat (indexul SSID: NEVERIFICAT) |
-| Retea | System | Microsoft-Windows-NDIS | 10400 | **NEVERIFICAT** |
-| Retea | Microsoft-Windows-NetworkProfile/Operational | Microsoft-Windows-NetworkProfile | 10001 | **NEVERIFICAT** |
+| Retea | Microsoft-Windows-WLAN-AutoConfig/Operational | Microsoft-Windows-WLAN-AutoConfig | 8003 | verificat |
+| Retea | System | Microsoft-Windows-NDIS | 10400 | verificat |
+| Retea | Microsoft-Windows-NetworkProfile/Operational | Microsoft-Windows-NetworkProfile | 10001 | verificat |
 | Disc | System | disk | 7, 51, 153 | verificat |
 | Disc | System | driverul miniport (storahci, stornvme, iaStor...) | 129 | **NEVERIFICAT** |
 | Disc | System | Ntfs | 55, 98 | verificat |
 | Instalari | Application | MsiInstaller | 11707, 11724 | verificat |
 | Instalari | System | Microsoft-Windows-WindowsUpdateClient | 19, 20 | verificat |
-| Instalari | System | Microsoft-Windows-UserPnp | 20001 | **NEVERIFICAT** |
+| Instalari | System | Microsoft-Windows-UserPnp | 20001 | verificat |
 | Instalari | System | Service Control Manager | 7045 | verificat |
 | Dispozitive | Microsoft-Windows-Kernel-PnP/Configuration | Microsoft-Windows-Kernel-PnP | 400, 410 | verificat |
 | Cont | Security | Microsoft-Windows-Security-Auditing | 4624 (LogonType 2, 7, 10), 4625, 4740 | verificat |
 | Ora | System | Microsoft-Windows-Kernel-General | 1 | verificat |
 | GPO | System | Microsoft-Windows-GroupPolicy | nivel Critical/Error/Warning | verificat |
 
-"Verificat" = provider, ID si indexurile `Properties` confirmate din documentatia/manifestele Microsoft cunoscute;
-nu am avut un PC Windows real in timpul dezvoltarii. **NEVERIFICAT** = sursa e marcata in cod cu `Verificat = $false` si
-cu comentariul `# NEVERIFICAT` la capatul liniei (in PowerShell comentariul este `#`; `//` din cerinta nu ar fi cod
-valid). Un test de calitate verifica faptul ca fiecare sursa `Verificat = $false` poarta marcajul. Pe un PC real, ca
-administrator:
+Cum s-a verificat: jobul CI (`.github/workflows/itajutor.yml`) ruleaza pe un Windows real (Windows Server 2025, Windows
+PowerShell 5.1) `tools\Test-ItaProviders.ps1 -Sabloane`. Rezultat: toate jurnalele si toti providerii exista, toate
+ID-urile din manifeste exista (0 probleme), iar sabloanele (numele si ordinea campurilor `Properties`) corespund
+indecsilor folositi in `lib\Ita.Normalize.ps1`, inclusiv versiunile noi ale sabloanelor (campuri adaugate la coada).
+Providerii clasici fara manifest (EventLog, disk, Tcpip, MsiInstaller, .NET Runtime) nu isi pot lista ID-urile; pentru
+ei, "verificat" inseamna ID-urile documentate de Microsoft. Windows 10/11 au aceleasi componente, dar nu au fost rulate.
+
+**NEVERIFICAT** (ramase: Dhcp-Client si 129 de la driverul miniport, unde providerul sau ID-urile variaza) = sursa e
+marcata in cod cu `Verificat = $false` si cu comentariul `# NEVERIFICAT` la capatul liniei (in PowerShell comentariul
+este `#`; `//` din cerinta nu ar fi cod valid). Un test de calitate verifica faptul ca fiecare sursa `Verificat = $false`
+poarta marcajul. Pe un PC din spital, ca administrator:
 
 ```powershell
 .\tools\Test-ItaProviders.ps1              # jurnal existent/activ, provider prezent, ID-uri in manifest
@@ -683,12 +696,14 @@ sau in `tests\PSScriptAnalyzerSettings.Tests.psd1` (doar pentru teste: stub-uri 
 
 ## Limitari cunoscute
 
-- Nu a rulat pe un PC Windows real in timpul dezvoltarii: logica e testata cu evenimente simulate. Primul pas la
-  instalare: `tools\Test-ItaProviders.ps1 -Sabloane` si o rulare manuala pe 2-3 PC-uri.
+- Logica e testata cu evenimente simulate (fixture-uri); suita si instrumentul au rulat pe Windows PowerShell 5.1 real
+  doar in CI (Windows Server 2025, masina virtuala), nu pe un Windows 10/11 din spital. Primul pas la instalare:
+  `tools\Test-ItaProviders.ps1 -Sabloane` si o rulare manuala pe 2-3 PC-uri.
 - SYSTEM nu vede conexiunile de imprimanta per utilizator si nici starea unitatilor mapate in sesiunea utilizatorului;
   unitatile se citesc din registru (persistente) si se testeaza cu ping la server.
-- Ping-ul poate fi blocat de firewall (gateway sau server "nu raspunde" desi merge): verdictul RETEA-ACUM cere
-  confirmare (alt PC, browser, aplicatie).
+- Ping-ul poate fi blocat de firewall. Pentru gateway: daca serverul DNS raspunde, reteaua e considerata functionala
+  ("ping blocat?"), fara verdict RETEA-ACUM. Pentru serverele unitatilor mapate nu exista alt test (fara retea in afara
+  de ping/DNS): un server care ignora ping-ul apare "NU RASPUNDE" (UNITATI-RETEA); confirma din Explorer.
 - USB-SUSPECT: dispozitivele USB enumerate la pornire pot aparea langa un 41; verifica daca dispozitivul e nou.
 - Separatorul zecimal din FOTOGRAFIE ACUM urmeaza limba sistemului (ex. `0,2 s` pe Windows in romana).
 - Textul `w32tm` este localizat: decalajul se citeste din numarul cu semn urmat de `s` (zecimale cu `.` sau `,`), sursa

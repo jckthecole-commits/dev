@@ -3,7 +3,7 @@
 #
 # Campuri disponibile in filtre (Campuri = @{ ... }) si in sabloane ({Camp}):
 #   Restart: BugcheckCode, BugcheckCod, ButonPornire, Proces, Utilizator     Aplicatii: App, Modul, Cod, ModulImprimanta, Exceptie, Tip
-#   Servicii: Serviciu, ServiciuAfisat     Imprimare: Imprimanta, Modul     Retea: Ip, Mac, Ssid     Disc: Disc, Volum
+#   Servicii: Serviciu, ServiciuAfisat     Imprimare: Imprimanta, Modul     Retea: Ip, Mac, Ssid, Placa, ReteaNume     Disc: Disc, Volum
 #   Instalari: Ce, Kb, Produs, Driver, Dispozitiv     Dispozitive: Dispozitiv, Driver, Usb     Ora: SaltMinute
 #   Cont: Utilizator, TipLogon, Stare, SubStare, Blocat, Ip, Statie, Sursa
 #   Sabloane: si {Grup} (valoarea dupa care s-a grupat), {Numar}, {Ora} (prima dovada) si orice fapt ACUM.
